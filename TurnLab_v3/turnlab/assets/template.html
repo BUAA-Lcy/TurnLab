@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TurnLab · 智能体推理与调度 | @@title@@</title><style>@@style@@</style></head>
+<body class="@@kind@@" id="top">
+@@home@@
+<header><button id="menu" class="onlybook" aria-label="开合目录">☰</button>
+<a href="#top" class="brand"><svg viewBox="0 0 35 32" width="31" height="30" aria-hidden="true"><path d="M2 9 17 1l15 8-15 8Z" fill="#145ce1"/><path d="M2 16l15 8 15-8M2 23l15 8 15-8" stroke="#145ce1" stroke-width="2.2" fill="none"/></svg>TurnLab</a>
+<a href="#home" class="onlybook back-desk">实训首页</a><span class="crumb">Agent × AI Infra　／　@@title@@</span>
+<span class="grow"></span><button id="source" class="onlybook">源码</button><button id="find" class="onlybook">检索 /</button><button id="quiz" class="onlybook">习题</button><button id="size" aria-label="改变字号">Aa</button><button id="theme" aria-label="切换深浅色">◐</button><div id="progress"></div></header>
+<aside class="onlybook"><div class="navlabel"><a href="#top">实验课程</a><b id="count"></b></div><div class="meter"><i id="meter"></i></div>
+<a id="last" hidden></a><nav><a href="#reading" class="special">自学书与实训 <span>↗</span></a><a href="#lab" class="special">实验数据与回放 <span>↗</span></a>@@nav@@</nav></aside><div id="shade"></div>
+<main><div class="canvas">
+<div class="hero">
+<svg viewBox="0 0 420 310" aria-hidden="true" class="exploded">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#c6e4ff" opacity=".19" stroke-width=".6"/></pattern>
+<pattern id="page" width="22" height="21" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="18" rx="1" fill="#6abaff" stroke="#b8eaff" stroke-width=".9" /></pattern>
+<pattern id="grid2" width="22" height="21" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="19" height="18" rx="1" fill="#124baf" stroke="#b8eaff" stroke-width=".8"/></pattern>
+<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/></linearGradient>
+<mask id="clip"><rect width="420" height="310" fill="url(#fade)"/></mask>
+<g id="tray"><path d="M-144 0v9L-8 79l150-71V0" fill="#0a347e" stroke="#87c7ff"/><path d="M-144 0-1-70 142 0-8 70Z" fill="#10459d" stroke="#eef8ff"/></g>
+</defs>
+<rect width="420" height="310" fill="url(#grid)" mask="url(#clip)"/>
+<g transform="translate(221 155)" fill="none">
+<circle r="141" stroke="#bce6ff" opacity=".29"/><circle r="151" stroke="#bce6ff" opacity=".6" stroke-dasharray="1 7"/>
+<path d="M0 -150V151M-181 0H184" stroke="#8abfff" stroke-dasharray="4 4"/>
+<use href="#tray" y="60"/><g transform="matrix(.97 .48 -1 .48 -10 -3)"><rect width="132" height="126" fill="url(#grid2)"/><rect width="66" height="84" fill="url(#page)"/></g>
+<path d="M-144 -52V60M142 -52V60M-8 18V139" stroke="#d9f3ff" stroke-dasharray="2 4"/>
+<path d="M-144 0-1-70 142 0-8 70Z" fill="#266dd1" fill-opacity=".5" stroke="#c2ecff"/>
+<path d="M-110 -9 -22 -50 83 2 -1 45 -61 16 21 -23" stroke="#92d8ff" stroke-width="2"/>
+<path d="M-110 -9 -22 -50 83 2 -1 45 -61 16 21 -23" stroke="#fff" stroke-width="3" class="wire"/>
+<g stroke="#e9fbff" fill="#6ad1fd"><circle cx="-110" cy="-9" r="4"/><circle cx="83" cy="2" r="4"/><circle cx="-61" cy="16" r="4"/></g>
+<use href="#tray" y="-55"/>
+<g transform="matrix(.97 .48 -1 .48 -10 -118)"><rect width="132" height="126" fill="url(#grid2)"/><path d="M0 0H132V21H110V42H88V63H66V84H44V105H22V126H0Z" fill="url(#page)"/><path d="M0 0H22V21H44V42H66V63H44V42H22V21H0Z" fill="white"/></g>
+<g class="lead" stroke="#c9e9ff" stroke-dasharray="3 3"><path d="M65 -84 101 -109h66M77 32l46 26h47M-60 100l-41 23h-77"/></g>
+<g class="lead" fill="white" font-family="Georgia,serif" font-size="15" font-style="italic"><text x="103" y="-115">Decode</text><text x="118" y="51">Tools</text><text x="-177" y="116">KV pages</text></g>
+</g></svg>
+<div class="cover"><div class="eyebrow">SYSTEMS LAB　 /　 03</div>
+<h1>智能体推理<br>与缓存调度</h1><p>工具等待期间，哪些上下文值得留在显存里？</p>
+<div class="onlybook heroactions"><a href="#c00">开始实验　→</a><a href="#c17">进入第 17 课　↗</a></div>
+<div class="onlyreport">本次实验报告　 /　 TurnLab 3.0</div></div>
+</div>
+<div class="onlybook routes"><a href="#c01">01　算子</a><a href="#c03">03　工具并发</a><a href="#c06">06　调度</a><a href="#c08">08　部署</a><a href="#c11">11　编程</a></div>
+<section id="lab" class="lab">
+<div class="kicker">LAB　/　实验台</div>
+<div class="sectionhead"><h2>实验数据与回放</h2><button id="import">载入结果</button><input id="upload" type="file" accept=".json" hidden><button id="restore" hidden>还原</button></div>
+<div id="stamp"></div>
+<div class="tabs" id="tabs"><button>调度对照</button><button>工具轨迹</button><button>KV 页池</button><button>数值校验</button><button>容量估算</button><button>在线估计</button></div>
+<div id="panel"></div>
+<div class="hint" id="hint">数据来自随附实验。运行 <code>python -m turnlab</code> 后，载入新目录中的 <code>results.json</code> 即可换成本机结果。单独载入 <code>online.json</code> 只更新在线估计，完整分歧记录随整套实验提供。</div>
+</section>
+@@lessons@@
+<footer>TurnLab　 /　AI Systems Laboratory<br>本地实验与可复现计算　·　3.0</footer>
+</div></main>
+<dialog id="dialog"><div class="dhead"><b id="dt"></b><button id="close" aria-label="关闭">×</button></div><div id="filters"></div><div id="hits"></div></dialog>
+<div id="toast" role="status"></div>
+<script id="data" type="application/json">@@data@@</script>@@code@@
+<script>@@engine@@
+@@reader@@</script></body></html>

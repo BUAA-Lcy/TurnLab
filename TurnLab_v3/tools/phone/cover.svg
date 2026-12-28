@@ -1,0 +1,35 @@
+<svg aria-hidden="true" class="cover" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2=".68" y2="1">
+      <stop stop-color="#dcf8ff"/><stop offset=".18" stop-color="#9dcaff"/><stop offset="1" stop-color="#397aff"/>
+    </linearGradient>
+    <linearGradient id="ledge"><stop stop-color="#2274ee"/><stop offset="1" stop-color="#7cdbff"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#2772f1"/><stop offset="1" stop-color="#112ec7"/></linearGradient>
+    <linearGradient id="crystal" x1="0" x2=".8" y2="1"><stop stop-color="#f4ffff"/><stop offset="1" stop-color="#4affdb"/></linearGradient>
+    <pattern id="wire" width="38" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 10 19 0 38 10 19 20Z" stroke="#b6eeff" stroke-opacity=".24" stroke-width=".6"/>
+      <circle cy="10" r="1.4" fill="#c6feff" opacity=".5"/>
+    </pattern>
+    <radialGradient id="glow"><stop stop-color="#67ffe3" stop-opacity=".7"/><stop offset="1" stop-color="#43c5ff" stop-opacity="0"/></radialGradient>
+    <g id="page" stroke="#e2faff" stroke-linejoin="round">
+      <path d="M35 80v10q0 4 5 7l64 34q6 3 11 0l64-34q6-3 6-7V80l-75 40Z" fill="url(#edge)" stroke="#78bfff"/>
+      <path d="M35 80v10q0 4 5 7l64 34q3 2 6 1v-12Z" fill="url(#ledge)" stroke="none"/>
+      <path d="M39 75 104 41q6-3 12 0l65 34q8 5 0 10l-65 34q-6 3-12 0L39 85q-8-5 0-10Z" fill="url(#tile)" stroke-width="1.6"/>
+      <path d="m55 68 75 42m-56-52 75 42M93 48l75 42m-4-22-75 42m56-52-75 42m56-52L51 90" stroke-opacity=".7"/>
+      <path d="m38 82 69 37" stroke="#fff" stroke-width="1.4"/>
+    </g>
+    <g id="star" fill="#ecffff"><path d="M-7 0Q0 0 0-8 0 0 7 0 0 0 0 8 0 0-7 0Z"/></g>
+  </defs>
+  <path fill="url(#wire)" d="M5 115 120 49l110 56v79l-113 60L0 183Z"/>
+  <path fill="#0514a9" opacity=".29" d="m18 153 91-47 92 47-92 47Z"/>
+  <use href="#page" y="54" opacity=".74"/><use href="#page" y="27" opacity=".91"/><use href="#page"/>
+  <path d="M35 62v92m75-16v69m75-145v90M71 82V39m37 25V19" stroke="#a4f0ff" stroke-dasharray="3 4"/>
+  <path d="m72 81 19-10 19 10-19 10Z" fill="#0b429a" stroke="#adf9ff"/>
+  <circle cx="91" cy="50" r="49" fill="url(#glow)"/>
+  <g stroke="#c5fff5" stroke-linejoin="round">
+    <path fill="#35e7d5" d="M71 38v22l20 11V49Z"/><path d="M111 38v22L91 71V49Z" fill="#05acdb"/>
+    <path d="m71 38 20-11 20 11-20 11Z" fill="url(#crystal)"/>
+  </g>
+  <use href="#star" x="155" y="32"/><use href="#star" x="26" y="106"/><use href="#star" x="169" y="162"/>
+  <circle cx="32" cy="170" r="2.3" fill="#72fbf2"/><circle cx="187" cy="57" r="2.3" fill="#fff"/>
+</svg>

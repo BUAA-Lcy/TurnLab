@@ -1,0 +1,146 @@
+figure.lab {
+  --fig-accent: #88e3ff;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 24px 0;
+  border-radius: 16px;
+  color: #f4f9ff;
+  background: #0c2754;
+  color-scheme: dark;
+  font: 15px/1.65 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+.lab .labtop {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  padding: 8px 14px 10px;
+}
+.lab .labtop b {
+  color: var(--fig-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+.lab .labtop span {
+  grid-column: 1/-1;
+  grid-row: 2;
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.lab button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 9px;
+  border: 1px solid #496994;
+  border-radius: 10px;
+  background: #193b70;
+  color: #f0f7ff;
+  font: 500 14px/1.3 system-ui, sans-serif;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.lab button:disabled { opacity: .45; cursor: default }
+.lab button:focus-visible, .lab input:focus-visible { outline: 2px solid #ffbd86 }
+.lab button[aria-pressed=true], .lab .playbar .go {
+  background: var(--fig-accent);
+  border-color: transparent;
+  color: #081f46;
+  font-weight: 650;
+}
+.lab .labtop .lab-zoom {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0 2px 0 10px;
+  background: none;
+  border: 0;
+  font-size: 14px;
+  color: var(--fig-accent);
+}
+.lab .modes, .lab .knobs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 8px;
+}
+.lab .modes button { flex: auto }
+.lab input[type=range] {
+  appearance: auto;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  accent-color: var(--fig-accent);
+}
+.lab .knobs label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 112px;
+  flex: 1;
+  color: #deefff;
+  font-size: 14px;
+}
+.lab .lab-viewport {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #6f96cb #1a407a;
+}
+.lab .lab-viewport .scene {
+  display: block;
+  fill: #f1f7ff;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 640/260;
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.lab .lab-viewport.expanded .scene { width: 800px }
+.lab .lab-viewport.expanded::before {
+  content: "左右滑动查看全图";
+  position: sticky;
+  left: 0;
+  display: block;
+  background: #17396b;
+  text-align: center;
+  font-size: 13px;
+  line-height: 2.2;
+  color: var(--fig-accent);
+}
+.lab .playbar {
+  display: grid;
+  align-items: center;
+  padding: 0 12px 12px;
+  gap: 4px 6px;
+  grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+}
+.lab .playbar input { grid-row: 1; grid-column: 1/4 }
+.lab .playbar span {
+  grid-row: 1;
+  grid-column: 4;
+  font: 500 13px/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #d0e4ff;
+  text-align: center;
+}
+.lab .playbar button { padding: 4px }
+.lab .note, .lab figcaption {
+  margin: 0;
+  padding: 13px 15px;
+  background: #17396b;
+  color: #e4f0ff;
+  font-size: 15px;
+  line-height: 1.68;
+}

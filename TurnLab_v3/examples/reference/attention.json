@@ -1,0 +1,104 @@
+{
+  "device": "cpu",
+  "config": {
+    "length": 513,
+    "heads": 8,
+    "kv_heads": 2,
+    "dim": 64,
+    "page": 32,
+    "block": 64,
+    "repeat": 7,
+    "seed": 7,
+    "layout": "shuffle"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "cache": {
+    "valid_bytes": 525312,
+    "allocated_bytes": 557056,
+    "table_bytes": 68,
+    "tail_tokens": 31,
+    "pages": 17,
+    "table": [
+      3,
+      16,
+      6,
+      8,
+      1,
+      10,
+      0,
+      7,
+      4,
+      15,
+      14,
+      13,
+      2,
+      12,
+      5,
+      9,
+      11
+    ]
+  },
+  "pack_ms": 0.42635799999999996,
+  "score_tile_elements": {
+    "dense": 4104,
+    "online": 512,
+    "paged": 256
+  },
+  "atol": 2e-05,
+  "rtol": 2e-05,
+  "methods": [
+    {
+      "name": "dense",
+      "median_ms": 0.162389,
+      "p95_ms": 0.1651455,
+      "max_abs_error": 1.1760454665665776e-07,
+      "passed": true,
+      "samples_ms": [
+        0.166215,
+        0.162389,
+        0.16265,
+        0.162539,
+        0.161097,
+        0.161638,
+        0.16064699999999998
+      ]
+    },
+    {
+      "name": "online",
+      "median_ms": 0.35048599999999996,
+      "p95_ms": 0.372517,
+      "max_abs_error": 6.335478952568252e-08,
+      "passed": true,
+      "samples_ms": [
+        0.33255999999999997,
+        0.358468,
+        0.330557,
+        0.378538,
+        0.329876,
+        0.35048599999999996,
+        0.352039
+      ]
+    },
+    {
+      "name": "paged",
+      "median_ms": 0.510772,
+      "p95_ms": 0.5249741,
+      "max_abs_error": 6.13485428291316e-08,
+      "passed": true,
+      "samples_ms": [
+        0.525554,
+        0.49691199999999996,
+        0.523621,
+        0.496181,
+        0.519035,
+        0.510772,
+        0.48794899999999997
+      ]
+    }
+  ]
+}

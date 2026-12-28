@@ -1,0 +1,33 @@
+<div id="s-reading" hidden>
+  <div class="r-intro">
+    <div>
+      <div class="s-meta">原理篇　/　实验篇</div>
+      <h1>两册章节对照表</h1>
+      <p>本表按实验课次列出所用的原理和相应练习。阅读有关章节后，先依据已知条件作出推断，再对照实验结果，说明产生差异的原因。</p>
+      <div class="r-actions"><a class="s-cta" href="#read-top">原理篇扉页 ↗</a><a href="#prep">课前自测 ↗</a><a id="r-resume" hidden>继续阅读 →</a><button id="r-index">全书目录</button><button id="r-guide" aria-controls="r-manual" aria-expanded="false">分阶段学习指南</button></div>
+    </div>
+    <div class="r-budget">
+      <label for="r-hours">每周投入 <output id="r-week"></output> 小时</label>
+      <input type="range" id="r-hours" min="4" max="30" step="1" value="10">
+      <div id="r-ranges"></div>
+      <details><summary>估算依据和验收标准</summary><div id="r-explain"></div></details>
+    </div>
+  </div>
+  <div id="r-manual" hidden><!--manual--></div>
+  <div id="r-shelf" hidden></div>
+  <div class="r-divider s-row"><b>联读练习</b><span id="r-state"></span></div>
+  <div class="r-quick">
+    <a href="#join-17">跨页分配</a><a href="#join-18">淘汰与反例</a><a href="#join-coding">原书三选二</a><a href="#join-recovery">跨卡恢复</a>
+    <select id="r-pick" aria-label="选择联读任务"></select>
+  </div>
+  <div class="r-card">
+    <div id="r-topic"></div>
+    <div class="r-steps">
+      <label for="r-note"><b>我的判断与证据</b></label>
+      <textarea id="r-note" rows="5" placeholder="根据已知条件作出的推断&#10;可以检验推断的实验&#10;实验结果及尚未解决的问题"></textarea>
+      <div id="r-checks"></div>
+      <small id="r-saved"></small>
+    </div>
+  </div>
+  <div id="r-extra"></div>
+</div>

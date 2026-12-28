@@ -1,0 +1,4921 @@
+{
+  "schema": "turnlab/journey/1",
+  "page": 4,
+  "bytes_per_token": 256,
+  "model": {
+    "seed": 7,
+    "layers": 2,
+    "query_heads": 4,
+    "kv_heads": 2,
+    "head_dim": 8,
+    "vocabulary": 64,
+    "dtype": "float32",
+    "atol": 3e-05,
+    "rtol": 3e-05
+  },
+  "policy": "lru_edf",
+  "timing": {
+    "start_us": 1000,
+    "us_per_prompt": 250,
+    "us_per_output": 1000
+  },
+  "edited_first": 0,
+  "inputs": [
+    {
+      "id": 0,
+      "prompt": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "output": 34,
+      "extra": [
+        13,
+        14
+      ],
+      "tables": [
+        [
+          3,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "k_bytes": 2048,
+      "v_bytes": 2048,
+      "kv_bytes": 4096,
+      "valid_bytes": 3328,
+      "table_bytes": 32,
+      "attention": {
+        "scores": [
+          -1.776367696401315,
+          0.9287052556915252,
+          -0.3605104259997738,
+          0.8642745659864909,
+          1.312438704310399,
+          -0.18255058007440517,
+          0.29851567186145034,
+          1.9921885216995205,
+          -2.854831255690868,
+          -1.2978948431344184,
+          -0.9899190814908703,
+          1.3986657275543575,
+          0.7742122947659075
+        ],
+        "values": [
+          -0.37924036383628845,
+          -0.5611978769302368,
+          0.2530766725540161,
+          -1.2543545961380005,
+          0.5761723518371582,
+          0.42896169424057007,
+          -0.37751248478889465,
+          -0.7330213785171509,
+          0.3119845390319824,
+          1.2080860137939453,
+          -1.2397252321243286,
+          0.054964080452919006,
+          1.3294857740402222
+        ],
+        "output": -0.18043732553112973
+      }
+    },
+    {
+      "id": 1,
+      "prompt": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "output": 53,
+      "extra": [
+        28,
+        29
+      ],
+      "tables": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "k_bytes": 1024,
+      "v_bytes": 1024,
+      "kv_bytes": 2048,
+      "valid_bytes": 2048,
+      "table_bytes": 16
+    }
+  ],
+  "cases": [
+    {
+      "blocks": 2,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "skipped",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 2,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "skipped",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "evicted",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 13.5,
+          "cached_tokens": 4,
+          "prefill": 11,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 13.5,
+          "e2e_ms": 13.5,
+          "resume_ms": 6.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 4,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 4,
+          "max_abs": 7.152557373046875e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "evicted",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 17.75,
+          "cached_tokens": 4,
+          "prefill": 11,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 17.75,
+          "end_ms": 20.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 17.75,
+          "e2e_ms": 17.75,
+          "resume_ms": 4.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 4,
+          "cache": "hit",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 20.25,
+          "e2e_ms": 15.25,
+          "resume_ms": 6.5,
+          "wait_ms": 4.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 4,
+          "max_abs": 7.152557373046875e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "evicted",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 1,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 21.0,
+          "cached_tokens": 4,
+          "prefill": 11,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 21.0,
+          "e2e_ms": 21.0,
+          "resume_ms": 7.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 4,
+          "cache": "hit",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 4,
+          "max_abs": 7.152557373046875e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 3,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 2,
+            "remaining": 1
+          }
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 1,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "evicted",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 12.5,
+          "cached_tokens": 8,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 12.5,
+          "e2e_ms": 12.5,
+          "resume_ms": 5.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 8,
+          "max_abs": 5.960464477539062e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "evicted",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 16.75,
+          "cached_tokens": 8,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 16.75,
+          "end_ms": 19.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 16.75,
+          "e2e_ms": 16.75,
+          "resume_ms": 3.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 19.25,
+          "e2e_ms": 14.25,
+          "resume_ms": 5.5,
+          "wait_ms": 3.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 8,
+          "max_abs": 5.960464477539062e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "evicted",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "evicted",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 20.0,
+          "cached_tokens": 8,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 20.0,
+          "e2e_ms": 20.0,
+          "resume_ms": 6.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 8,
+          "max_abs": 5.960464477539062e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "retained",
+          "victims": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 4,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 4,
+          "outcome": "retained",
+          "victims": [],
+          "trim": {
+            "id": 0,
+            "released": 1,
+            "remaining": 2
+          }
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 11.5,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 11.5,
+          "e2e_ms": 11.5,
+          "resume_ms": 4.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 2,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 11.5,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 11.5,
+          "e2e_ms": 11.5,
+          "resume_ms": 4.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 2,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 7.0,
+          "start_ms": 8.75,
+          "end_ms": 14.5,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 14.5,
+          "end_ms": 17.0,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 14.5,
+          "e2e_ms": 14.5,
+          "resume_ms": 7.5,
+          "wait_ms": 1.75,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 17.0,
+          "e2e_ms": 12.0,
+          "resume_ms": 3.25,
+          "wait_ms": 0.75,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 15.75,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 15.75,
+          "end_ms": 18.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 15.75,
+          "e2e_ms": 15.75,
+          "resume_ms": 2.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 18.25,
+          "e2e_ms": 13.25,
+          "resume_ms": 4.5,
+          "wait_ms": 2.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 8,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 15.75,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 15.75,
+          "end_ms": 18.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 15.75,
+          "e2e_ms": 15.75,
+          "resume_ms": 2.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": true
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 18.25,
+          "e2e_ms": 13.25,
+          "resume_ms": 4.5,
+          "wait_ms": 2.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 8,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 13.0,
+          "start_ms": 13.0,
+          "end_ms": 18.75,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 2,
+          "outcome": "invalid",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 18.75,
+          "end_ms": 21.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 18.75,
+          "e2e_ms": 18.75,
+          "resume_ms": 5.75,
+          "wait_ms": 0.0,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 21.25,
+          "e2e_ms": 16.25,
+          "resume_ms": 7.5,
+          "wait_ms": 5.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 19.0,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 19.0,
+          "e2e_ms": 19.0,
+          "resume_ms": 5.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 9,
+      "valid": true,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 19.0,
+          "cached_tokens": 12,
+          "prefill": 3,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "hit",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 19.0,
+          "e2e_ms": 19.0,
+          "resume_ms": 5.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 12,
+          "cache": "hit",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 12,
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": false,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "blocks": 5,
+      "gap_ms": 9,
+      "valid": false,
+      "trim": true,
+      "calls": [
+        {
+          "id": 0,
+          "turn": 1,
+          "ready_ms": 0.0,
+          "start_ms": 0.0,
+          "end_ms": 5.0,
+          "cached_tokens": 0,
+          "prefill": 12,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 1,
+          "ready_ms": 5.0,
+          "start_ms": 5.0,
+          "end_ms": 8.75,
+          "cached_tokens": 0,
+          "prefill": 7,
+          "output": 1,
+          "pool_after": 5,
+          "outcome": "retained",
+          "victims": []
+        },
+        {
+          "id": 1,
+          "turn": 2,
+          "ready_ms": 13.75,
+          "start_ms": 13.75,
+          "end_ms": 16.25,
+          "cached_tokens": 8,
+          "prefill": 2,
+          "output": 1,
+          "pool_after": 3,
+          "outcome": "hit",
+          "victims": []
+        },
+        {
+          "id": 0,
+          "turn": 2,
+          "ready_ms": 14.0,
+          "start_ms": 16.25,
+          "end_ms": 22.0,
+          "cached_tokens": 0,
+          "prefill": 15,
+          "output": 1,
+          "pool_after": 0,
+          "outcome": "invalid",
+          "victims": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": 0,
+          "kind": "index",
+          "finish_ms": 22.0,
+          "e2e_ms": 22.0,
+          "resume_ms": 8.0,
+          "wait_ms": 2.25,
+          "saved_tokens": 0,
+          "cache": "invalid",
+          "ontime": false
+        },
+        {
+          "id": 1,
+          "kind": "scan",
+          "finish_ms": 16.25,
+          "e2e_ms": 11.25,
+          "resume_ms": 2.5,
+          "wait_ms": 0.0,
+          "saved_tokens": 8,
+          "cache": "hit",
+          "ontime": true
+        }
+      ],
+      "checks": [
+        {
+          "id": 0,
+          "hit": 0,
+          "max_abs": 0.0,
+          "passed": true
+        },
+        {
+          "id": 1,
+          "hit": 8,
+          "max_abs": 5.811452865600586e-07,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

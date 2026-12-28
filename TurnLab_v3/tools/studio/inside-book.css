@@ -1,0 +1,7 @@
+.turnlab-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 18px;font-size:13px}
+.turnlab-links b{font:600 15px Georgia;color:#2355b5;margin-right:5px}
+.turnlab-links button{background:#ecf4ff;color:#164696;font-size:13px;min-height:32px;text-align:left}
+.turnlab-links button:hover{background:#dceafe}
+:root[data-dark] .turnlab-links button{color:#cde2ff;background:#1b3a6e}
+:root[data-dark] .turnlab-links b{color:#96c0ff}
+@media print{.turnlab-links{display:none}}

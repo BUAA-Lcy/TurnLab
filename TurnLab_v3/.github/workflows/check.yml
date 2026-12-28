@@ -1,0 +1,28 @@
+name: TurnLab CPU
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt -r requirements-docs.txt
+      - run: make verify
+      - run: python -m turnlab.transpose run --backend host --rows 35 --cols 37 --out runs/host-tail
+      - run: python -m turnlab.transpose read runs/host-tail/summary.json
+      - name: Check matrix products on the host
+        run: |
+          c++ -O2 -std=c++17 -Wall -Wextra -Werror -x c++ -DTURNLAB_HOST_ONLY infra/gemm.cu -o "$RUNNER_TEMP/gemm-host"
+          "$RUNNER_TEMP/gemm-host" 35 37 17
+      - run: make guide
+      - run: python tools/build_phone.py
+      - run: python -m turnlab --out runs/ci --repeat 2

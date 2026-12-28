@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="format-detection" content="telephone=no">
+<title>TurnLab 自学教材 · Agent × AI Infra</title>
+<style>@@css@@</style>
+</head>
+<body>
+<div class="app" id="bar"><div id="head"></div><div id="exambar" hidden></div><div id="line"></div></div>
+<div class="app" id="volatile" hidden>浏览器未开放本地保存。离开前请在「我的」导出备份。</div>
+<main>
+  <section id="feed" class="app"></section>
+  <section class="plain" id="top">
+    <h1>TurnLab 自学教材</h1><p>人工智能基础设施与智能体原理 · 修订本<br>TurnLab 3.0 实验课</p>
+    <p>当前为基础阅读模式。可直接读正文、展开习题。使用支持 JavaScript 的浏览器打开这份 HTML，可使用动态图、随堂练习和阅读记录。</p>
+    <div id="intro">@@preface@@</div>
+    @@studytext@@
+    <div class="tocline">@@toc@@</div>
+  </section>
+  <div id="content">@@content@@</div>
+</main>
+<nav class="app" id="nav" aria-label="学习导航"></nav>
+<dialog id="sheet"><div id="sheetbar"><strong></strong><button data-action="close" aria-label="关闭">×</button></div><div id="sheetbody"></div></dialog>
+<template id="art">@@cover@@</template>
+<div id="toast" role="status" hidden></div>
+<input id="import" type="file" accept=".json,application/json" hidden>
+<script id="pack" type="application/json">@@data@@</script>
+<script id="sources" type="application/json">@@sources@@</script>
+<script>@@scripts@@</script>
+</body>
+</html>

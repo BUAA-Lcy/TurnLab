@@ -1,0 +1,170 @@
+{
+  "schema": "turnlab/streams/1",
+  "device": "cpu",
+  "hardware": "arm64",
+  "python": "3.12.16",
+  "torch": null,
+  "cuda": null,
+  "dtype": "int",
+  "direct": {
+    "wait_e": false,
+    "required": [
+      "E",
+      "F"
+    ],
+    "tables": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        1
+      ]
+    },
+    "after_drop": {
+      "refs": [
+        2,
+        1,
+        1
+      ],
+      "holds": [
+        1,
+        1,
+        0
+      ],
+      "free": 0,
+      "pending": 1
+    },
+    "first": {
+      "E": false,
+      "F": true,
+      "released": false
+    },
+    "complete": {
+      "E": true,
+      "F": true,
+      "released": true
+    },
+    "after_poll": {
+      "refs": [
+        1,
+        0,
+        1
+      ],
+      "holds": [
+        0,
+        0,
+        0
+      ],
+      "free": 1,
+      "pending": 0
+    },
+    "values": {
+      "X": [
+        1,
+        2,
+        3
+      ],
+      "Y": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "C": [
+        7,
+        8
+      ]
+    },
+    "final_free": 3
+  },
+  "join": {
+    "wait_e": true,
+    "required": [
+      "F"
+    ],
+    "tables": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        1
+      ]
+    },
+    "after_drop": {
+      "refs": [
+        2,
+        1,
+        1
+      ],
+      "holds": [
+        1,
+        1,
+        0
+      ],
+      "free": 0,
+      "pending": 1
+    },
+    "first": {
+      "E": false,
+      "F": false,
+      "released": false
+    },
+    "complete": {
+      "E": true,
+      "F": true,
+      "released": true
+    },
+    "after_poll": {
+      "refs": [
+        1,
+        0,
+        1
+      ],
+      "holds": [
+        0,
+        0,
+        0
+      ],
+      "free": 1,
+      "pending": 0
+    },
+    "values": {
+      "X": [
+        1,
+        2,
+        3
+      ],
+      "Y": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "C": [
+        7,
+        8
+      ]
+    },
+    "final_free": 3
+  }
+}

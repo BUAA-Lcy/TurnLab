@@ -1,0 +1,84 @@
+{
+  "device": "cpu",
+  "config": {
+    "prefix": 37,
+    "append": 9,
+    "page": 8,
+    "change_at": 10,
+    "seed": 7,
+    "repeat": 5
+  },
+  "model": {
+    "layers": 2,
+    "query_heads": 4,
+    "kv_heads": 2,
+    "head_dim": 8,
+    "vocabulary": 64,
+    "dtype": "float32"
+  },
+  "cache": {
+    "prefix_forward_ms": 5.366555,
+    "pack_ms": 0.386139,
+    "physical_pages_per_layer": 5,
+    "bytes": 10240,
+    "table_bytes": 40
+  },
+  "cases": [
+    {
+      "name": "append",
+      "common_tokens": 37,
+      "reused_tokens": 32,
+      "recomputed_tokens": 14,
+      "full_median_ms": 4.851217,
+      "resume_median_ms": 3.233634,
+      "full_samples_ms": [
+        5.126612,
+        4.851217,
+        4.627898,
+        4.651383,
+        5.0209269999999995
+      ],
+      "resume_samples_ms": [
+        4.119438,
+        3.552183,
+        3.233634,
+        3.114648,
+        3.187926
+      ],
+      "max_abs_error": 4.917383193969727e-07,
+      "suffix_k_error": 8.195638656616211e-07,
+      "suffix_v_error": 9.5367431640625e-07,
+      "passed": true
+    },
+    {
+      "name": "edit",
+      "common_tokens": 10,
+      "reused_tokens": 8,
+      "recomputed_tokens": 38,
+      "full_median_ms": 5.855998,
+      "resume_median_ms": 6.917921,
+      "full_samples_ms": [
+        5.250725,
+        5.154224,
+        5.855998,
+        6.700371,
+        6.412827
+      ],
+      "resume_samples_ms": [
+        6.947025,
+        6.917921,
+        5.938949,
+        8.359024,
+        5.4657219999999995
+      ],
+      "max_abs_error": 9.834766387939453e-07,
+      "suffix_k_error": 1.0728836059570312e-06,
+      "suffix_v_error": 1.0728836059570312e-06,
+      "passed": true
+    }
+  ],
+  "stale_rejected": true,
+  "stale_logits_error": 1.108999490737915,
+  "atol": 3e-05,
+  "rtol": 3e-05
+}

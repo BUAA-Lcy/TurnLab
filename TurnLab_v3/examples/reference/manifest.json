@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "started_utc": "2026-12-26T13:08:01.868084+00:00",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "seed": 7,
+  "count": 96,
+  "blocks": 288,
+  "seeds": 16,
+  "repeat": 5,
+  "lite": false,
+  "no_http": false,
+  "child_commands": [
+    [
+      "python",
+      "-m",
+      "turnlab.attention",
+      "--out",
+      "attention.json"
+    ],
+    [
+      "python",
+      "-m",
+      "turnlab.resume",
+      "--out",
+      "resume.json"
+    ],
+    [
+      "python",
+      "-m",
+      "turnlab.agent",
+      "--repeat",
+      "5",
+      "--out",
+      "agent.json"
+    ],
+    [
+      "python",
+      "-m",
+      "turnlab.agent",
+      "--case",
+      "prefill",
+      "--fault",
+      "conflict",
+      "--out",
+      "fault.json"
+    ],
+    [
+      "python",
+      "-m",
+      "turnlab.bench",
+      "--mock",
+      "--out",
+      "bench.json"
+    ]
+  ],
+  "online_version": "2.0.0",
+  "online_note": "Base CPU runs preserved. Reproduced simulation and separate delayed-feedback experiment added in v2."
+}

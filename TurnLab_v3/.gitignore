@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv*/
+runs/
+models/
+*.egg-info/
+.env
+.DS_Store
+*.log
+check_delta.py
+*.zip

@@ -1,0 +1,1981 @@
+{
+  "schema": "turnlab/sync-bench/1",
+  "device": "cpu",
+  "hardware": "arm64",
+  "python": "3.12.16",
+  "system": "Darwin 25.3.0",
+  "torch": null,
+  "cuda": null,
+  "poll_us": 500,
+  "warmups": 2,
+  "blocks": [
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 25875,
+          "release_ns": 1416000,
+          "reuse_ns": 1421958,
+          "drain_ns": 1423500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 18750,
+          "release_ns": 1340875,
+          "reuse_ns": 1345666,
+          "drain_ns": 1347125,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 17500,
+          "release_ns": 1438292,
+          "reuse_ns": 1443625,
+          "drain_ns": 1445125,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 32500,
+          "release_ns": 1297417,
+          "reuse_ns": 1301667,
+          "drain_ns": 1302958,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 13417,
+          "release_ns": 1278875,
+          "reuse_ns": 1282584,
+          "drain_ns": 3390167,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 21625,
+          "release_ns": 1197875,
+          "reuse_ns": 1202500,
+          "drain_ns": 4929792,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 26542,
+          "release_ns": 1702250,
+          "reuse_ns": 1706417,
+          "drain_ns": 4000542,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 37208,
+          "release_ns": 4928458,
+          "reuse_ns": 4939500,
+          "drain_ns": 4941125,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 22333,
+          "release_ns": 1194792,
+          "reuse_ns": 1199542,
+          "drain_ns": 3636792,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 23375,
+          "release_ns": 1320083,
+          "reuse_ns": 1324333,
+          "drain_ns": 3878375,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 21750,
+          "release_ns": 4076750,
+          "reuse_ns": 4090583,
+          "drain_ns": 4092375,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 47458,
+          "release_ns": 1801667,
+          "reuse_ns": 1814708,
+          "drain_ns": 3834833,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 60167,
+          "release_ns": 1099958,
+          "reuse_ns": 1106083,
+          "drain_ns": 1107500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 19667,
+          "release_ns": 1455333,
+          "reuse_ns": 1467375,
+          "drain_ns": 1470625,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 39375,
+          "release_ns": 1364291,
+          "reuse_ns": 1370166,
+          "drain_ns": 1371500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 20250,
+          "release_ns": 1660875,
+          "reuse_ns": 1672625,
+          "drain_ns": 1675667,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 40209,
+          "release_ns": 1372792,
+          "reuse_ns": 1383834,
+          "drain_ns": 1386959,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 39750,
+          "release_ns": 1318583,
+          "reuse_ns": 1324000,
+          "drain_ns": 1325541,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 15834,
+          "release_ns": 1062209,
+          "reuse_ns": 1067125,
+          "drain_ns": 1069167,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 21042,
+          "release_ns": 1291875,
+          "reuse_ns": 1297417,
+          "drain_ns": 1299042,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 18250,
+          "release_ns": 1047583,
+          "reuse_ns": 1052500,
+          "drain_ns": 3759708,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 46292,
+          "release_ns": 4932250,
+          "reuse_ns": 4940292,
+          "drain_ns": 4941709,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 20625,
+          "release_ns": 1362417,
+          "reuse_ns": 1367292,
+          "drain_ns": 4927417,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 18459,
+          "release_ns": 1393667,
+          "reuse_ns": 1398959,
+          "drain_ns": 3519000,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 25375,
+          "release_ns": 3627458,
+          "reuse_ns": 3639166,
+          "drain_ns": 3640958,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 85000,
+          "release_ns": 1776958,
+          "reuse_ns": 1786958,
+          "drain_ns": 4942500,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 25791,
+          "release_ns": 1301625,
+          "reuse_ns": 1307125,
+          "drain_ns": 4890208,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 22667,
+          "release_ns": 1312292,
+          "reuse_ns": 1316000,
+          "drain_ns": 4881084,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 23083,
+          "release_ns": 1311125,
+          "reuse_ns": 1317250,
+          "drain_ns": 1318916,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 19041,
+          "release_ns": 1602291,
+          "reuse_ns": 1608291,
+          "drain_ns": 1610041,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 19459,
+          "release_ns": 1288375,
+          "reuse_ns": 1293167,
+          "drain_ns": 1294709,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 15042,
+          "release_ns": 1284709,
+          "reuse_ns": 1287459,
+          "drain_ns": 1288584,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 13916,
+          "release_ns": 1307791,
+          "reuse_ns": 1313333,
+          "drain_ns": 1314916,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 16542,
+          "release_ns": 1287125,
+          "reuse_ns": 1289875,
+          "drain_ns": 1291000,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 15084,
+          "release_ns": 1273709,
+          "reuse_ns": 1278209,
+          "drain_ns": 1279834,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 17167,
+          "release_ns": 1595167,
+          "reuse_ns": 1598625,
+          "drain_ns": 1600042,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 14291,
+          "release_ns": 1283166,
+          "reuse_ns": 1286958,
+          "drain_ns": 3922708,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 20667,
+          "release_ns": 4949208,
+          "reuse_ns": 4957458,
+          "drain_ns": 4959000,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 21167,
+          "release_ns": 1132625,
+          "reuse_ns": 1140333,
+          "drain_ns": 3682458,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 25417,
+          "release_ns": 1794708,
+          "reuse_ns": 1802125,
+          "drain_ns": 5017708,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 25459,
+          "release_ns": 3751250,
+          "reuse_ns": 3764292,
+          "drain_ns": 3767500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 78250,
+          "release_ns": 1382417,
+          "reuse_ns": 1387750,
+          "drain_ns": 4967167,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 19459,
+          "release_ns": 1591250,
+          "reuse_ns": 1594500,
+          "drain_ns": 3741625,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 20167,
+          "release_ns": 1281958,
+          "reuse_ns": 1287833,
+          "drain_ns": 4875333,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 20750,
+          "release_ns": 1372667,
+          "reuse_ns": 1378209,
+          "drain_ns": 1379542,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 18583,
+          "release_ns": 1298625,
+          "reuse_ns": 1304041,
+          "drain_ns": 1305416,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 17125,
+          "release_ns": 1708958,
+          "reuse_ns": 1726750,
+          "drain_ns": 1731416,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 76125,
+          "release_ns": 1525584,
+          "reuse_ns": 1533000,
+          "drain_ns": 1534584,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 22125,
+          "release_ns": 1463000,
+          "reuse_ns": 1469000,
+          "drain_ns": 1470583,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 19167,
+          "release_ns": 1470334,
+          "reuse_ns": 1483167,
+          "drain_ns": 1486042,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 41333,
+          "release_ns": 1365625,
+          "reuse_ns": 1371708,
+          "drain_ns": 1373000,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 18583,
+          "release_ns": 1557666,
+          "reuse_ns": 1563375,
+          "drain_ns": 1564875,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 17250,
+          "release_ns": 1399417,
+          "reuse_ns": 1410417,
+          "drain_ns": 4910917,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 20333,
+          "release_ns": 1433833,
+          "reuse_ns": 1444958,
+          "drain_ns": 4971916,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 24500,
+          "release_ns": 4828250,
+          "reuse_ns": 4838458,
+          "drain_ns": 4840167,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 22458,
+          "release_ns": 1798708,
+          "reuse_ns": 1811291,
+          "drain_ns": 5098125,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 83625,
+          "release_ns": 4288291,
+          "reuse_ns": 4297333,
+          "drain_ns": 4298750,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 23000,
+          "release_ns": 1292125,
+          "reuse_ns": 1297708,
+          "drain_ns": 3801542,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 21125,
+          "release_ns": 1581750,
+          "reuse_ns": 1585375,
+          "drain_ns": 3345667,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 15708,
+          "release_ns": 1287167,
+          "reuse_ns": 1291417,
+          "drain_ns": 4865250,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 16417,
+          "release_ns": 1280917,
+          "reuse_ns": 1286250,
+          "drain_ns": 1288000,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 18000,
+          "release_ns": 1331625,
+          "reuse_ns": 1335167,
+          "drain_ns": 1336292,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 18792,
+          "release_ns": 1358792,
+          "reuse_ns": 1373583,
+          "drain_ns": 1377500,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 21500,
+          "release_ns": 1312875,
+          "reuse_ns": 1318167,
+          "drain_ns": 1319583,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 16167,
+          "release_ns": 1597959,
+          "reuse_ns": 1602709,
+          "drain_ns": 1604209,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 15917,
+          "release_ns": 1331167,
+          "reuse_ns": 1334584,
+          "drain_ns": 1335959,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 13250,
+          "release_ns": 1310625,
+          "reuse_ns": 1315500,
+          "drain_ns": 1316834,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 16792,
+          "release_ns": 1298208,
+          "reuse_ns": 1303708,
+          "drain_ns": 1304917,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 19167,
+          "release_ns": 1602750,
+          "reuse_ns": 1606667,
+          "drain_ns": 4870625,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 17625,
+          "release_ns": 1273583,
+          "reuse_ns": 1278583,
+          "drain_ns": 4871333,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 20541,
+          "release_ns": 1341208,
+          "reuse_ns": 1392000,
+          "drain_ns": 4887166,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 49250,
+          "release_ns": 3720959,
+          "reuse_ns": 3729042,
+          "drain_ns": 3730459,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 21792,
+          "release_ns": 1578084,
+          "reuse_ns": 1581250,
+          "drain_ns": 4864417,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 16791,
+          "release_ns": 1293416,
+          "reuse_ns": 1296541,
+          "drain_ns": 4881041,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 23041,
+          "release_ns": 4895000,
+          "reuse_ns": 4902250,
+          "drain_ns": 4903750,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 17958,
+          "release_ns": 1341958,
+          "reuse_ns": 1347542,
+          "drain_ns": 4922917,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 30292,
+          "release_ns": 1743167,
+          "reuse_ns": 1752958,
+          "drain_ns": 1754750,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 23625,
+          "release_ns": 1398333,
+          "reuse_ns": 1403833,
+          "drain_ns": 1405250,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 17541,
+          "release_ns": 1040583,
+          "reuse_ns": 1062125,
+          "drain_ns": 1088583,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 39083,
+          "release_ns": 1556917,
+          "reuse_ns": 1569875,
+          "drain_ns": 1573750,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 99834,
+          "release_ns": 1575542,
+          "reuse_ns": 1585125,
+          "drain_ns": 1586959,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 35500,
+          "release_ns": 1701292,
+          "reuse_ns": 1713875,
+          "drain_ns": 1717250,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 40833,
+          "release_ns": 1438166,
+          "reuse_ns": 1444250,
+          "drain_ns": 1445500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 19084,
+          "release_ns": 1343334,
+          "reuse_ns": 1347792,
+          "drain_ns": 1349084,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 14750,
+          "release_ns": 1332333,
+          "reuse_ns": 1342833,
+          "drain_ns": 4871333,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 18958,
+          "release_ns": 1605667,
+          "reuse_ns": 1611750,
+          "drain_ns": 4867042,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 18584,
+          "release_ns": 1268875,
+          "reuse_ns": 1272875,
+          "drain_ns": 4871375,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 18625,
+          "release_ns": 4873500,
+          "reuse_ns": 4878166,
+          "drain_ns": 4879750,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 14125,
+          "release_ns": 4888458,
+          "reuse_ns": 4896667,
+          "drain_ns": 4898167,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 94958,
+          "release_ns": 1381125,
+          "reuse_ns": 1385625,
+          "drain_ns": 4950791,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 21583,
+          "release_ns": 1299958,
+          "reuse_ns": 1304917,
+          "drain_ns": 4880875,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 24625,
+          "release_ns": 1589375,
+          "reuse_ns": 1592834,
+          "drain_ns": 4876417,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 17667,
+          "release_ns": 1277917,
+          "reuse_ns": 1281625,
+          "drain_ns": 1282917,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 13000,
+          "release_ns": 1325500,
+          "reuse_ns": 1328583,
+          "drain_ns": 1329792,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 12334,
+          "release_ns": 1319000,
+          "reuse_ns": 1322417,
+          "drain_ns": 1323542,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 12375,
+          "release_ns": 1588208,
+          "reuse_ns": 1592833,
+          "drain_ns": 1594292,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 18250,
+          "release_ns": 1609667,
+          "reuse_ns": 1614542,
+          "drain_ns": 1616042,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 16334,
+          "release_ns": 1302334,
+          "reuse_ns": 1305375,
+          "drain_ns": 1306584,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 13417,
+          "release_ns": 1310333,
+          "reuse_ns": 1314292,
+          "drain_ns": 1315417,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 17334,
+          "release_ns": 1281292,
+          "reuse_ns": 1284625,
+          "drain_ns": 1286000,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 12833,
+          "release_ns": 1574916,
+          "reuse_ns": 1579666,
+          "drain_ns": 3372791,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 21208,
+          "release_ns": 917416,
+          "reuse_ns": 920416,
+          "drain_ns": 3415458,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 25208,
+          "release_ns": 4937667,
+          "reuse_ns": 4954167,
+          "drain_ns": 4957583,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 42000,
+          "release_ns": 1478166,
+          "reuse_ns": 1501333,
+          "drain_ns": 4977375,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 28708,
+          "release_ns": 1617500,
+          "reuse_ns": 1624167,
+          "drain_ns": 4956833,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 28209,
+          "release_ns": 4988792,
+          "reuse_ns": 5000834,
+          "drain_ns": 5002500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 101958,
+          "release_ns": 1484958,
+          "reuse_ns": 1492125,
+          "drain_ns": 5083458,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 29959,
+          "release_ns": 1358042,
+          "reuse_ns": 1363167,
+          "drain_ns": 3778209,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 27833,
+          "release_ns": 1605875,
+          "reuse_ns": 1613000,
+          "drain_ns": 1614542,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 18291,
+          "release_ns": 1343541,
+          "reuse_ns": 1348625,
+          "drain_ns": 1349916,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 16958,
+          "release_ns": 1388542,
+          "reuse_ns": 1392750,
+          "drain_ns": 1394042,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 13459,
+          "release_ns": 1282000,
+          "reuse_ns": 1285542,
+          "drain_ns": 1286792,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 12708,
+          "release_ns": 1273417,
+          "reuse_ns": 1277375,
+          "drain_ns": 1278583,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 15000,
+          "release_ns": 1561833,
+          "reuse_ns": 1565042,
+          "drain_ns": 1566292,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 12625,
+          "release_ns": 1179084,
+          "reuse_ns": 1183584,
+          "drain_ns": 1184917,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 14625,
+          "release_ns": 1284042,
+          "reuse_ns": 1290417,
+          "drain_ns": 1291834,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 47208,
+          "release_ns": 4965000,
+          "reuse_ns": 4975125,
+          "drain_ns": 4977125,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 21167,
+          "release_ns": 1466834,
+          "reuse_ns": 1470042,
+          "drain_ns": 4922500,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 52125,
+          "release_ns": 1135125,
+          "reuse_ns": 1141750,
+          "drain_ns": 4559000,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 22292,
+          "release_ns": 1337625,
+          "reuse_ns": 1353834,
+          "drain_ns": 3475000,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 30083,
+          "release_ns": 3478458,
+          "reuse_ns": 3487791,
+          "drain_ns": 3489375,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 24042,
+          "release_ns": 924792,
+          "reuse_ns": 930167,
+          "drain_ns": 4919375,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 25500,
+          "release_ns": 1357958,
+          "reuse_ns": 1364583,
+          "drain_ns": 3316583,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 22417,
+          "release_ns": 1598292,
+          "reuse_ns": 1604417,
+          "drain_ns": 3369500,
+          "checks": 3,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "all",
+          "submit_ns": 16208,
+          "release_ns": 1317125,
+          "reuse_ns": 1320833,
+          "drain_ns": 1322000,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 13375,
+          "release_ns": 1215542,
+          "reuse_ns": 1218709,
+          "drain_ns": 1219792,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 12292,
+          "release_ns": 1377208,
+          "reuse_ns": 1383458,
+          "drain_ns": 1385042,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 18833,
+          "release_ns": 1442667,
+          "reuse_ns": 1448625,
+          "drain_ns": 1450208,
+          "checks": 3,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 20166,
+          "release_ns": 1069666,
+          "reuse_ns": 1073958,
+          "drain_ns": 1075208,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 13834,
+          "release_ns": 1291125,
+          "reuse_ns": 1296375,
+          "drain_ns": 1297792,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 17416,
+          "release_ns": 1600583,
+          "reuse_ns": 1604416,
+          "drain_ns": 1605708,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 13834,
+          "release_ns": 1260834,
+          "reuse_ns": 1264250,
+          "drain_ns": 1265500,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 11791,
+          "release_ns": 1318166,
+          "reuse_ns": 1322333,
+          "drain_ns": 4769708,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 20958,
+          "release_ns": 4735458,
+          "reuse_ns": 4742125,
+          "drain_ns": 4743708,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 31250,
+          "release_ns": 1743875,
+          "reuse_ns": 1751042,
+          "drain_ns": 3705250,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 48792,
+          "release_ns": 1381625,
+          "reuse_ns": 1390125,
+          "drain_ns": 4942292,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 27166,
+          "release_ns": 1325625,
+          "reuse_ns": 1331166,
+          "drain_ns": 4109750,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 104041,
+          "release_ns": 5118000,
+          "reuse_ns": 5133583,
+          "drain_ns": 5136791,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 41625,
+          "release_ns": 2487542,
+          "reuse_ns": 2502917,
+          "drain_ns": 4209125,
+          "checks": 4,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 89125,
+          "release_ns": 1470666,
+          "reuse_ns": 1481750,
+          "drain_ns": 5018958,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 25500,
+          "release_ns": 1114791,
+          "reuse_ns": 1121166,
+          "drain_ns": 1122875,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 21125,
+          "release_ns": 1302917,
+          "reuse_ns": 1308042,
+          "drain_ns": 1309417,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 19042,
+          "release_ns": 1587417,
+          "reuse_ns": 1593375,
+          "drain_ns": 1594833,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 16000,
+          "release_ns": 1076042,
+          "reuse_ns": 1085625,
+          "drain_ns": 1088792,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 28417,
+          "release_ns": 1354500,
+          "reuse_ns": 1361042,
+          "drain_ns": 1362375,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 15834,
+          "release_ns": 1610417,
+          "reuse_ns": 1617500,
+          "drain_ns": 1619042,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 18125,
+          "release_ns": 1302917,
+          "reuse_ns": 1307458,
+          "drain_ns": 1308917,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 16125,
+          "release_ns": 1309833,
+          "reuse_ns": 1314708,
+          "drain_ns": 1316000,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 19750,
+          "release_ns": 1337584,
+          "reuse_ns": 1352167,
+          "drain_ns": 3689917,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 26542,
+          "release_ns": 1684500,
+          "reuse_ns": 1692208,
+          "drain_ns": 4988250,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 51750,
+          "release_ns": 1426625,
+          "reuse_ns": 1431625,
+          "drain_ns": 3465083,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 23583,
+          "release_ns": 5110917,
+          "reuse_ns": 5127292,
+          "drain_ns": 5130458,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 42084,
+          "release_ns": 1722375,
+          "reuse_ns": 1729625,
+          "drain_ns": 4765167,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 21542,
+          "release_ns": 4898209,
+          "reuse_ns": 4907584,
+          "drain_ns": 4909084,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 19791,
+          "release_ns": 1347666,
+          "reuse_ns": 1352666,
+          "drain_ns": 4931583,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 22083,
+          "release_ns": 1349625,
+          "reuse_ns": 1355792,
+          "drain_ns": 4916708,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 30041,
+          "release_ns": 1619250,
+          "reuse_ns": 1624000,
+          "drain_ns": 1625375,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 16667,
+          "release_ns": 1293584,
+          "reuse_ns": 1296417,
+          "drain_ns": 1297417,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 11875,
+          "release_ns": 1282542,
+          "reuse_ns": 1284875,
+          "drain_ns": 1285875,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 11083,
+          "release_ns": 1293500,
+          "reuse_ns": 1297625,
+          "drain_ns": 1298916,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 14625,
+          "release_ns": 1480958,
+          "reuse_ns": 1484042,
+          "drain_ns": 1485167,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 12167,
+          "release_ns": 1587625,
+          "reuse_ns": 1593875,
+          "drain_ns": 1595375,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 18792,
+          "release_ns": 1368417,
+          "reuse_ns": 1388125,
+          "drain_ns": 1391042,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 20209,
+          "release_ns": 1291917,
+          "reuse_ns": 1296084,
+          "drain_ns": 1297209,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 14708,
+          "release_ns": 1322250,
+          "reuse_ns": 1326125,
+          "drain_ns": 4905333,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 23084,
+          "release_ns": 1606042,
+          "reuse_ns": 1610625,
+          "drain_ns": 4889667,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 20167,
+          "release_ns": 4886042,
+          "reuse_ns": 4890792,
+          "drain_ns": 4891917,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 15166,
+          "release_ns": 1261333,
+          "reuse_ns": 1264875,
+          "drain_ns": 3748000,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 15417,
+          "release_ns": 1566834,
+          "reuse_ns": 1573209,
+          "drain_ns": 4901250,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 26209,
+          "release_ns": 1396834,
+          "reuse_ns": 1402417,
+          "drain_ns": 3500959,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "join",
+          "submit_ns": 25334,
+          "release_ns": 1343334,
+          "reuse_ns": 1349292,
+          "drain_ns": 4888000,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 23875,
+          "release_ns": 4719333,
+          "reuse_ns": 4731000,
+          "drain_ns": 4732667,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "poll",
+          "submit_ns": 24458,
+          "release_ns": 1624458,
+          "reuse_ns": 1637833,
+          "drain_ns": 1641042,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 38583,
+          "release_ns": 1171375,
+          "reuse_ns": 1180583,
+          "drain_ns": 1182083,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 20667,
+          "release_ns": 1340333,
+          "reuse_ns": 1346667,
+          "drain_ns": 1348375,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 19375,
+          "release_ns": 1391667,
+          "reuse_ns": 1403500,
+          "drain_ns": 1406209,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 16958,
+          "release_ns": 1128917,
+          "reuse_ns": 1132833,
+          "drain_ns": 1134208,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "direct",
+          "submit_ns": 14167,
+          "release_ns": 1271250,
+          "reuse_ns": 1274167,
+          "drain_ns": 1275250,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 11333,
+          "release_ns": 1553041,
+          "reuse_ns": 1555458,
+          "drain_ns": 1556541,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 11625,
+          "release_ns": 1260708,
+          "reuse_ns": 1263250,
+          "drain_ns": 1264250,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "join",
+          "submit_ns": 10708,
+          "release_ns": 1257292,
+          "reuse_ns": 1259875,
+          "drain_ns": 3313208,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "direct",
+          "submit_ns": 29750,
+          "release_ns": 1038583,
+          "reuse_ns": 1046625,
+          "drain_ns": 4916583,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 26542,
+          "release_ns": 1666625,
+          "reuse_ns": 1680542,
+          "drain_ns": 4900000,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 32750,
+          "release_ns": 5037375,
+          "reuse_ns": 5054458,
+          "drain_ns": 5057833,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    },
+    {
+      "z_steps": 32,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 42750,
+          "release_ns": 1424625,
+          "reuse_ns": 1434208,
+          "drain_ns": 4991750,
+          "checks": 1,
+          "z_done": false
+        },
+        {
+          "method": "poll",
+          "submit_ns": 52625,
+          "release_ns": 2125917,
+          "reuse_ns": 2137208,
+          "drain_ns": 5401000,
+          "checks": 3,
+          "z_done": false
+        },
+        {
+          "method": "all",
+          "submit_ns": 29250,
+          "release_ns": 4995750,
+          "reuse_ns": 5006042,
+          "drain_ns": 5007667,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 21709,
+          "release_ns": 1420834,
+          "reuse_ns": 1427584,
+          "drain_ns": 4782500,
+          "checks": 1,
+          "z_done": false
+        }
+      ]
+    },
+    {
+      "z_steps": 0,
+      "runs": [
+        {
+          "method": "direct",
+          "submit_ns": 24500,
+          "release_ns": 1393917,
+          "reuse_ns": 1401959,
+          "drain_ns": 1403584,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "poll",
+          "submit_ns": 19500,
+          "release_ns": 1589208,
+          "reuse_ns": 1595208,
+          "drain_ns": 1596792,
+          "checks": 3,
+          "z_done": true
+        },
+        {
+          "method": "all",
+          "submit_ns": 19875,
+          "release_ns": 1306292,
+          "reuse_ns": 1309375,
+          "drain_ns": 1310500,
+          "checks": 1,
+          "z_done": true
+        },
+        {
+          "method": "join",
+          "submit_ns": 12666,
+          "release_ns": 1269958,
+          "reuse_ns": 1272791,
+          "drain_ns": 1274000,
+          "checks": 1,
+          "z_done": true
+        }
+      ]
+    }
+  ]
+}

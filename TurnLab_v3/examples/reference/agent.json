@@ -1,0 +1,6633 @@
+{
+  "config": {
+    "case": "all",
+    "policy": "both",
+    "repeat": 5,
+    "timeout_ms": 100,
+    "fault": "none",
+    "backend": "rule",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "turnlab-local",
+    "model_timeout_s": 30.0
+  },
+  "summary": {
+    "serial": {
+      "n": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "median_ms": 79.0281,
+      "p95_ms": 79.5392,
+      "mean_ms": 79.2047,
+      "cancelled": 5,
+      "stale_dropped": 5,
+      "timeouts": 0,
+      "errors": 0,
+      "rejected": 0
+    },
+    "parallel": {
+      "n": 20,
+      "correct": 20,
+      "accuracy": 1.0,
+      "median_ms": 38.9316,
+      "p95_ms": 39.1173,
+      "mean_ms": 38.9531,
+      "cancelled": 20,
+      "stale_dropped": 5,
+      "timeouts": 0,
+      "errors": 0,
+      "rejected": 0
+    }
+  },
+  "runs": [
+    {
+      "case": "queue",
+      "policy": "serial",
+      "repeat": 1,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 79.0161,
+      "tool_span_ms": 78.928,
+      "evidence_span_ms": 78.9573,
+      "drain_ms": 0.0158,
+      "trace": [
+        {
+          "t_ms": 0.0267,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0342,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2021,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 12.2073,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3636,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 32.3695,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.5493,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 60.5574,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7855,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.8054,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8247,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8277,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 78.9845,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 79.0147,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "parallel",
+      "repeat": 1,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 39.0183,
+      "tool_span_ms": 38.9337,
+      "evidence_span_ms": 38.9546,
+      "drain_ms": 0.0112,
+      "trace": [
+        {
+          "t_ms": 0.0266,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0453,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0591,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0755,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.251,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3731,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.5085,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 20.6267,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 28.7726,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 28.8035,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8183,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8207,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 38.9955,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 39.0169,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 1,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.8174,
+      "tool_span_ms": 38.7341,
+      "evidence_span_ms": 38.7654,
+      "drain_ms": 0.0099,
+      "trace": [
+        {
+          "t_ms": 0.0189,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0357,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0488,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0568,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.063,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.1964,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.3084,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.4506,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.5704,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.5971,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6228,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.625,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.7956,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.8161,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 1,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 78.8692,
+      "tool_span_ms": 78.8095,
+      "evidence_span_ms": 78.8302,
+      "drain_ms": 0.0124,
+      "trace": [
+        {
+          "t_ms": 0.0179,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0211,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1451,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1507,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3174,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.3237,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.5178,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.5273,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.6839,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.6958,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7104,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7125,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 78.8471,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 78.8679,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "serial",
+      "repeat": 1,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 79.0229,
+      "tool_span_ms": 78.952,
+      "evidence_span_ms": 78.9747,
+      "drain_ms": 0.0131,
+      "trace": [
+        {
+          "t_ms": 0.0212,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0235,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1667,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1729,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3769,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 32.3862,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.585,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 60.5942,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7379,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.7497,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7658,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.768,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 78.9895,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 79.0209,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "parallel",
+      "repeat": 1,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 38.8906,
+      "tool_span_ms": 38.8096,
+      "evidence_span_ms": 38.8283,
+      "drain_ms": 0.0107,
+      "trace": [
+        {
+          "t_ms": 0.0258,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0439,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0642,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0728,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1085,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.2417,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.36,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.4918,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 28.6412,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 28.6724,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.685,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6872,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 38.8686,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 38.8894,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "parallel",
+      "repeat": 1,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.9515,
+      "tool_span_ms": 38.8337,
+      "evidence_span_ms": 38.8507,
+      "drain_ms": 0.0093,
+      "trace": [
+        {
+          "t_ms": 0.0332,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0491,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.073,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0826,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0894,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.1295,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.1623,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.1865,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1974,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.2026,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2065,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2086,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.2218,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2272,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2323,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3634,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4752,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.4849,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.5925,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.7194,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.7445,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7569,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7589,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.895,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.9499,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "serial",
+      "repeat": 1,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 78.9594,
+      "tool_span_ms": 78.8754,
+      "evidence_span_ms": 78.8947,
+      "drain_ms": 0.0125,
+      "trace": [
+        {
+          "t_ms": 0.0267,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0289,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0618,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.0777,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0839,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.0854,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2535,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.267,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.269,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4281,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.4363,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6039,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.611,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7544,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.7657,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7788,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7808,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 78.9196,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 78.9582,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "parallel",
+      "repeat": 2,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 38.928,
+      "tool_span_ms": 38.8541,
+      "evidence_span_ms": 38.8723,
+      "drain_ms": 0.0101,
+      "trace": [
+        {
+          "t_ms": 0.0236,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0384,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0499,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0574,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0639,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3179,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4727,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 20.5916,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 28.7169,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 28.7459,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7587,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7606,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 38.9059,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 38.9267,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "serial",
+      "repeat": 2,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 79.0332,
+      "tool_span_ms": 78.9601,
+      "evidence_span_ms": 78.9831,
+      "drain_ms": 0.0132,
+      "trace": [
+        {
+          "t_ms": 0.0208,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0237,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1598,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 12.165,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3622,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 32.3699,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6151,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 60.6262,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7919,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.806,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8222,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8245,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 78.9779,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 79.0311,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 2,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.5392,
+      "tool_span_ms": 79.463,
+      "evidence_span_ms": 79.4869,
+      "drain_ms": 0.0131,
+      "trace": [
+        {
+          "t_ms": 0.0255,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0284,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1877,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1936,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4426,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.4548,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.7889,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.8021,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 69.2351,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 69.2543,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.2717,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.2739,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.5054,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.5374,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 2,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 39.1518,
+      "tool_span_ms": 39.0427,
+      "evidence_span_ms": 39.066,
+      "drain_ms": 0.0119,
+      "trace": [
+        {
+          "t_ms": 0.0257,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0651,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0866,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0952,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1015,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.2757,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.4743,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.6453,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.8249,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.8877,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.9042,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.9065,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 39.125,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 39.1501,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "parallel",
+      "repeat": 2,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 39.1127,
+      "tool_span_ms": 39.0269,
+      "evidence_span_ms": 39.0477,
+      "drain_ms": 0.0117,
+      "trace": [
+        {
+          "t_ms": 0.0246,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0424,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0626,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0704,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0765,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3754,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.5272,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.67,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 28.8419,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 28.8785,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8928,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8953,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 39.0828,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 39.111,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "serial",
+      "repeat": 2,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 79.2887,
+      "tool_span_ms": 79.2131,
+      "evidence_span_ms": 79.2353,
+      "drain_ms": 0.0133,
+      "trace": [
+        {
+          "t_ms": 0.0245,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0404,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2043,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.2123,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4184,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 32.4273,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6793,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 60.6924,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.9237,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.9406,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.9569,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.9589,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 79.2543,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 79.2869,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "serial",
+      "repeat": 2,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.3598,
+      "tool_span_ms": 79.2776,
+      "evidence_span_ms": 79.3007,
+      "drain_ms": 0.0132,
+      "trace": [
+        {
+          "t_ms": 0.0347,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0383,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0807,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.1014,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1236,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.1268,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.3764,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.4063,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.4089,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.7203,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.7303,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.9611,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.9715,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 69.1379,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 69.1513,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.1681,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.1705,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.3331,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.358,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "parallel",
+      "repeat": 2,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 39.028,
+      "tool_span_ms": 38.8983,
+      "evidence_span_ms": 38.9282,
+      "drain_ms": 0.0087,
+      "trace": [
+        {
+          "t_ms": 0.0646,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0836,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1209,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1307,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1382,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.1596,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.1828,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.2021,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.2097,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2142,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.2176,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2195,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.227,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2326,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2383,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3743,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.502,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.5143,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.6645,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.8069,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.8465,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.859,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.861,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 39.0072,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 39.0263,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "serial",
+      "repeat": 3,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 78.9808,
+      "tool_span_ms": 78.8916,
+      "evidence_span_ms": 78.913,
+      "drain_ms": 0.0121,
+      "trace": [
+        {
+          "t_ms": 0.0187,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0213,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1564,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 12.1617,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3331,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 32.3385,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.5051,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 60.514,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7241,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.7382,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.754,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7561,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 78.9263,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 78.9792,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "parallel",
+      "repeat": 3,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 38.9588,
+      "tool_span_ms": 38.8561,
+      "evidence_span_ms": 38.8756,
+      "drain_ms": 0.01,
+      "trace": [
+        {
+          "t_ms": 0.0491,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0662,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0803,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0887,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0994,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3297,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4611,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 20.6038,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 28.7315,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 28.7609,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.775,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7773,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 38.937,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 38.9573,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 3,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.8821,
+      "tool_span_ms": 38.814,
+      "evidence_span_ms": 38.8298,
+      "drain_ms": 0.0094,
+      "trace": [
+        {
+          "t_ms": 0.0205,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0363,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0551,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1426,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1532,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3139,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.4211,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.5375,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.68,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.7056,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7167,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7185,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.8616,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.881,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 3,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.0691,
+      "tool_span_ms": 78.9935,
+      "evidence_span_ms": 79.0143,
+      "drain_ms": 0.0122,
+      "trace": [
+        {
+          "t_ms": 0.0192,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0223,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1589,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.164,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4194,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.4305,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6959,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.7075,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.8562,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.869,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8842,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.886,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.0328,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.0679,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "serial",
+      "repeat": 3,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 78.8263,
+      "tool_span_ms": 78.7649,
+      "evidence_span_ms": 78.7838,
+      "drain_ms": 0.0111,
+      "trace": [
+        {
+          "t_ms": 0.0224,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0247,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1605,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.177,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.329,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 32.3343,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.4941,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 60.5002,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.6326,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.6436,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.6573,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.6592,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 78.8051,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 78.8252,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "parallel",
+      "repeat": 3,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 38.8282,
+      "tool_span_ms": 38.7554,
+      "evidence_span_ms": 38.7735,
+      "drain_ms": 0.0096,
+      "trace": [
+        {
+          "t_ms": 0.0202,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0356,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0458,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0524,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0578,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.1971,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.3236,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.4595,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 28.6008,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 28.6299,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6429,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6448,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 38.8041,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 38.8266,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "parallel",
+      "repeat": 3,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.9815,
+      "tool_span_ms": 38.9014,
+      "evidence_span_ms": 38.9194,
+      "drain_ms": 0.0095,
+      "trace": [
+        {
+          "t_ms": 0.028,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0445,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0652,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0755,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0925,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.1107,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.1316,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.1498,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1582,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.1649,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.169,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1714,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1802,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1855,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1907,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3357,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4524,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.464,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.6434,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.7657,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.7924,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8054,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.8075,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.9588,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.98,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "serial",
+      "repeat": 3,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 78.9684,
+      "tool_span_ms": 78.9011,
+      "evidence_span_ms": 78.9213,
+      "drain_ms": 0.0129,
+      "trace": [
+        {
+          "t_ms": 0.0263,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0287,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0617,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.0791,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0861,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.0875,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2199,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.2336,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.2357,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3892,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.3944,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.569,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.575,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.7712,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.7836,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7978,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7998,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 78.9451,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 78.9672,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "parallel",
+      "repeat": 4,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 38.8102,
+      "tool_span_ms": 38.7407,
+      "evidence_span_ms": 38.7582,
+      "drain_ms": 0.0078,
+      "trace": [
+        {
+          "t_ms": 0.0217,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0365,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0476,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0547,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0613,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.1739,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.2796,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 20.3997,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 28.5447,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 28.6404,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.652,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6541,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 38.7903,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 38.8089,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "serial",
+      "repeat": 4,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 78.8236,
+      "tool_span_ms": 78.7665,
+      "evidence_span_ms": 78.7859,
+      "drain_ms": 0.0118,
+      "trace": [
+        {
+          "t_ms": 0.0166,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0187,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1533,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 12.1583,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3044,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 32.3103,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.4858,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 60.4938,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.6307,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.6411,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.6557,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.6575,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 78.8009,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 78.8221,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 4,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.067,
+      "tool_span_ms": 79.001,
+      "evidence_span_ms": 79.0234,
+      "drain_ms": 0.0113,
+      "trace": [
+        {
+          "t_ms": 0.0198,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0334,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1602,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1645,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3279,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.3347,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.553,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.5623,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.8403,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.8702,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8862,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8884,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.0415,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.0655,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 4,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.9272,
+      "tool_span_ms": 38.85,
+      "evidence_span_ms": 38.8723,
+      "drain_ms": 0.008,
+      "trace": [
+        {
+          "t_ms": 0.0216,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0378,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1402,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1487,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1547,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.2807,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.3889,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.5071,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.6345,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.6603,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6772,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6804,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.9052,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.9257,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "parallel",
+      "repeat": 4,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 38.8978,
+      "tool_span_ms": 38.8155,
+      "evidence_span_ms": 38.8354,
+      "drain_ms": 0.0105,
+      "trace": [
+        {
+          "t_ms": 0.0183,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0409,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0523,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.059,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0643,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.2169,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.3291,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.4731,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 28.6053,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 28.6365,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6502,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6521,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 38.8713,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 38.8962,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "serial",
+      "repeat": 4,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 78.8823,
+      "tool_span_ms": 78.8181,
+      "evidence_span_ms": 78.8373,
+      "drain_ms": 0.0259,
+      "trace": [
+        {
+          "t_ms": 0.0219,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0251,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1595,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1642,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3237,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 32.3291,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.5247,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 60.5329,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.6904,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.7033,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7172,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7191,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 78.8582,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 78.8811,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "serial",
+      "repeat": 4,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.135,
+      "tool_span_ms": 79.0602,
+      "evidence_span_ms": 79.0805,
+      "drain_ms": 0.0126,
+      "trace": [
+        {
+          "t_ms": 0.0312,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0338,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0713,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.0898,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0986,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.1,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2789,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.2964,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.2986,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.5015,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.5094,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.7344,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.7557,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.9125,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.9247,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.9391,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.9409,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.1095,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.1335,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "parallel",
+      "repeat": 4,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.9352,
+      "tool_span_ms": 38.8523,
+      "evidence_span_ms": 38.8703,
+      "drain_ms": 0.0111,
+      "trace": [
+        {
+          "t_ms": 0.0294,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0456,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0636,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0733,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0799,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.098,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.133,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.1556,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.162,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1671,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1709,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.1728,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1803,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.1856,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.1904,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3218,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4261,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.4352,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.571,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.7095,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.7395,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.752,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7544,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.9114,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.9334,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "serial",
+      "repeat": 5,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 81.5108,
+      "tool_span_ms": 81.3953,
+      "evidence_span_ms": 81.4271,
+      "drain_ms": 0.071,
+      "trace": [
+        {
+          "t_ms": 0.0205,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0237,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1725,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 12.1786,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.3412,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 32.3479,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.5367,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 60.5439,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.684,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.6956,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7218,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.7237,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 81.4457,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 81.5093,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "queue",
+      "policy": "parallel",
+      "repeat": 5,
+      "version": 1,
+      "answer": "queue",
+      "expected": "queue",
+      "status": "accepted",
+      "evidence": [
+        "A31/v1/queue",
+        "A31/v1/prefill",
+        "A31/v1/tool",
+        "A31/v1/probe/queue"
+      ],
+      "ok": true,
+      "latency_ms": 39.1173,
+      "tool_span_ms": 38.9001,
+      "evidence_span_ms": 38.9184,
+      "drain_ms": 0.0102,
+      "trace": [
+        {
+          "t_ms": 0.0912,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.1828,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1993,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2079,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2218,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3417,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "A31/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.4648,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "A31/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          }
+        },
+        {
+          "t_ms": 20.6169,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "A31/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 47
+          }
+        },
+        {
+          "t_ms": 28.8605,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "A31/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 32
+          }
+        },
+        {
+          "t_ms": 28.8901,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.903,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "queue",
+            "evidence": "A31/v1/queue"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.9047,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/queue"
+        },
+        {
+          "t_ms": 39.0961,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/queue",
+          "row": {
+            "id": "A31/v1/probe/queue",
+            "version": 1,
+            "metric": "pending_requests",
+            "before": 2,
+            "now": 19
+          }
+        },
+        {
+          "t_ms": 39.1158,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "queue",
+          "evidence": [
+            "A31/v1/queue",
+            "A31/v1/prefill",
+            "A31/v1/tool",
+            "A31/v1/probe/queue"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 5,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 38.9097,
+      "tool_span_ms": 38.8421,
+      "evidence_span_ms": 38.8585,
+      "drain_ms": 0.0082,
+      "trace": [
+        {
+          "t_ms": 0.0203,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0343,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0475,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0547,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0717,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.3055,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.4236,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.5481,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.6703,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.6965,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7077,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.7097,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.8883,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 38.9082,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 5,
+      "version": 1,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "K84/v1/queue",
+        "K84/v1/prefill",
+        "K84/v1/tool",
+        "K84/v1/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.3825,
+      "tool_span_ms": 79.3215,
+      "evidence_span_ms": 79.3411,
+      "drain_ms": 0.0111,
+      "trace": [
+        {
+          "t_ms": 0.0181,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0206,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.1459,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.1502,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.338,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.348,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.8631,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.9889,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 69.1777,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 69.1884,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.2022,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.2042,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.3571,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.3812,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "K84/v1/queue",
+            "K84/v1/prefill",
+            "K84/v1/tool",
+            "K84/v1/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "serial",
+      "repeat": 5,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 79.3542,
+      "tool_span_ms": 79.29,
+      "evidence_span_ms": 79.3095,
+      "drain_ms": 0.0122,
+      "trace": [
+        {
+          "t_ms": 0.0222,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0245,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.4995,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.5683,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.7874,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 32.7932,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.971,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 60.9774,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 69.1103,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 69.1198,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.1341,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 69.1361,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 79.33,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 79.3528,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "policy": "parallel",
+      "repeat": 5,
+      "version": 1,
+      "answer": "tool",
+      "expected": "tool",
+      "status": "accepted",
+      "evidence": [
+        "M12/v1/queue",
+        "M12/v1/prefill",
+        "M12/v1/tool",
+        "M12/v1/probe/tool"
+      ],
+      "ok": true,
+      "latency_ms": 38.8447,
+      "tool_span_ms": 38.7745,
+      "evidence_span_ms": 38.7896,
+      "drain_ms": 0.0083,
+      "trace": [
+        {
+          "t_ms": 0.0224,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0396,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0513,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.0586,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.0657,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.2621,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "M12/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 12.3786,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "M12/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.4998,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "M12/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 41
+          }
+        },
+        {
+          "t_ms": 28.6314,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "M12/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 125
+          }
+        },
+        {
+          "t_ms": 28.6559,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6666,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "tool",
+            "evidence": "M12/v1/tool"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6688,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/tool"
+        },
+        {
+          "t_ms": 38.8248,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/tool",
+          "row": {
+            "id": "M12/v1/probe/tool",
+            "version": 1,
+            "metric": "rpc_service_ms",
+            "before": 24,
+            "now": 116
+          }
+        },
+        {
+          "t_ms": 38.8434,
+          "event": "commit",
+          "version": 1,
+          "status": "accepted",
+          "answer": "tool",
+          "evidence": [
+            "M12/v1/queue",
+            "M12/v1/prefill",
+            "M12/v1/tool",
+            "M12/v1/probe/tool"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "parallel",
+      "repeat": 5,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 39.0714,
+      "tool_span_ms": 38.9321,
+      "evidence_span_ms": 38.9469,
+      "drain_ms": 0.0106,
+      "trace": [
+        {
+          "t_ms": 0.0937,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.1083,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.1963,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.2054,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2115,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.229,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.2498,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.3087,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.3169,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.3217,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 0.3256,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.3275,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.3368,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.3416,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.3459,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.5093,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 12.6182,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.6285,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.7468,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.8695,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.8927,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.903,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.9051,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 39.0508,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 39.0698,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "revision",
+      "policy": "serial",
+      "repeat": 5,
+      "version": 2,
+      "answer": "prefill",
+      "expected": "prefill",
+      "status": "accepted",
+      "evidence": [
+        "R57/v2/queue",
+        "R57/v2/prefill",
+        "R57/v2/tool",
+        "R57/v2/probe/prefill"
+      ],
+      "ok": true,
+      "latency_ms": 79.0055,
+      "tool_span_ms": 78.94,
+      "evidence_span_ms": 78.9601,
+      "drain_ms": 0.0125,
+      "trace": [
+        {
+          "t_ms": 0.0228,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0255,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0561,
+          "event": "supersede",
+          "version": 2,
+          "previous": 1
+        },
+        {
+          "t_ms": 0.0711,
+          "event": "cancelled",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0778,
+          "event": "observe",
+          "version": 2
+        },
+        {
+          "t_ms": 0.0791,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2263,
+          "event": "stale_dropped",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 85
+          },
+          "active_version": 2
+        },
+        {
+          "t_ms": 12.2442,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "queue",
+          "row": {
+            "id": "R57/v2/queue",
+            "version": 2,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.2473,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4379,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "prefill",
+          "row": {
+            "id": "R57/v2/prefill",
+            "version": 2,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.4433,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6419,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "tool",
+          "row": {
+            "id": "R57/v2/tool",
+            "version": 2,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.6526,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.8102,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "release",
+          "row": {
+            "id": "R57/v2/release",
+            "version": 2,
+            "metric": "release",
+            "before": "r13",
+            "now": "r14"
+          }
+        },
+        {
+          "t_ms": 68.8217,
+          "event": "decide_start",
+          "version": 2,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.836,
+          "event": "decide_end",
+          "version": 2,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "R57/v2/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8385,
+          "event": "tool_start",
+          "version": 2,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 78.9811,
+          "event": "tool_end",
+          "version": 2,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "R57/v2/probe/prefill",
+            "version": 2,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 2176
+          }
+        },
+        {
+          "t_ms": 79.0044,
+          "event": "commit",
+          "version": 2,
+          "status": "accepted",
+          "answer": "prefill",
+          "evidence": [
+            "R57/v2/queue",
+            "R57/v2/prefill",
+            "R57/v2/tool",
+            "R57/v2/probe/prefill"
+          ]
+        }
+      ]
+    }
+  ]
+}

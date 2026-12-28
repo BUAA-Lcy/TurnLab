@@ -1,0 +1,110 @@
+{
+  "schema": "turnlab/lease-device/1",
+  "device": "mps",
+  "hardware": "Apple M3 Pro",
+  "torch": "2.16.0",
+  "dtype": "float32",
+  "sync": "mps_synchronize",
+  "unsafe": {
+    "tables": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        1
+      ]
+    },
+    "after_drop": {
+      "refs": [
+        1,
+        0,
+        1
+      ],
+      "holds": [
+        0,
+        0,
+        0
+      ],
+      "free": 1
+    },
+    "admitted": true,
+    "values": {
+      "A": [
+        1.0,
+        2.0,
+        7.0
+      ],
+      "B": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "C": [
+        7.0,
+        8.0
+      ]
+    },
+    "outputs": {
+      "A": 3.3333334922790527,
+      "B": 2.5,
+      "C": 7.5
+    }
+  },
+  "held": {
+    "tables": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2
+      ],
+      "C": [
+        1
+      ]
+    },
+    "after_drop": {
+      "refs": [
+        2,
+        1,
+        1
+      ],
+      "holds": [
+        1,
+        1,
+        0
+      ],
+      "free": 0
+    },
+    "admitted": false,
+    "values": {
+      "A": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "B": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "C": [
+        7.0,
+        8.0
+      ]
+    },
+    "outputs": {
+      "A": 2.0,
+      "B": 2.5,
+      "C": 7.5
+    }
+  }
+}

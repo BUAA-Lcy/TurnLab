@@ -1,0 +1,90 @@
+<div id="studio">
+  <div class="s-bar"><div class="s-wide">
+    <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="m2 21 15 8 15-8v4l-15 8-15-8z" fill="#0d3da7"/><path d="m2 14 15 8 15-8v4l-15 8-15-8z" fill="#2582ff"/><path d="M2 10 17 2l15 8-15 8Z" fill="#134bd4"/><path d="M12 10h10m-5 0v4" stroke="white" stroke-width="2"/></svg>TurnLab</a>
+    <div class="s-nav" role="navigation" aria-label="实训首页导航"><a href="#home">演示实验</a><a href="#reading">章节对照</a><a href="#paths">学习路线</a><a href="#talk">模拟面试</a><a href="#design">项目设计</a></div>
+    <div class="s-tools"><button id="s-export">导出复盘 ↓</button><button id="s-theme" aria-label="切换深浅色">◐</button><a href="#top" class="s-cta">实验篇目录 ↗</a></div>
+  </div></div>
+  <div class="s-wide s-content">
+    <!--reading-->
+    <div id="s-prep" hidden></div>
+    <div id="s-journey" hidden></div>
+    <div id="s-lab">
+      <div class="s-volume">
+        <div><div class="s-mast">信息科学　<span></span>　自学教材</div>
+        <h1>人工智能基础设施与智能体</h1></div>
+        <nav aria-label="分册阅读">
+          <a href="#prep"><b>课前自测</b><span id="s-prep-count">十二组 · 两问一组　→</span></a>
+          <a href="#read-ch1"><b>上册　原理篇</b><span>七篇 · 二十七章　→</span></a>
+          <a href="#c00"><b>下册　实验篇</b><span>七单元 · 十九课　→</span></a>
+        </nav>
+      </div>
+      <div class="s-topics">
+        <div><b>计算基础</b><a href="#axes-read" class="a-entry">点积与分组查询</a><a href="#warp-read" class="w-entry">转置与合并访存</a><a href="#gemm-read" class="g-entry">分块矩阵乘法</a></div>
+        <div><b>模型推理</b><a href="#position" class="j-entry">旋转位置</a><a href="#weights" class="j-entry">模型演算</a><a href="#prefix" class="j-entry">前缀续算</a><a href="#tp" class="j-entry">张量并行</a></div>
+        <div><b>智能体与调度</b><a href="#receipts" class="j-entry">工具回执</a><a href="#lease" class="j-entry">物理页回收</a><a href="#streams" class="j-entry">执行流与事件</a><a href="#batch" class="j-entry">连续批处理</a><a href="#journey" class="j-entry">两次推理之间</a></div>
+      </div>
+      <div class="s-row s-strip"><div class="s-switch"><a href="#home">实验一　跨页分配</a><a href="#trim">实验二　缓存淘汰</a></div><a href="#paths" id="s-count"></a></div>
+      <div class="s-hero">
+        <div class="s-copy">
+          <div class="s-meta" id="s-label"></div>
+          <h1 id="s-title"></h1>
+          <p id="s-intro"></p>
+          <div class="s-predict" id="s-options"></div>
+        </div>
+        <div class="s-figure">
+          <div class="s-row"><b id="s-figtitle"></b><span id="s-index"></span></div>
+          <svg viewBox="0 0 480 245" role="img" id="s-plot" aria-label="交互式缓存页示意图"></svg>
+          <div class="s-row s-legend"><span id="s-figtext"></span><div id="s-toggle"></div></div>
+        </div>
+      </div>
+      <div id="s-answer" class="s-note" hidden aria-live="polite"></div>
+      <div class="s-pair">
+        <div>
+          <div class="s-meta">01　/　实验步骤</div>
+          <h2 id="s-exp-title"></h2>
+          <p id="s-lead"></p>
+          <div id="s-actions"></div>
+          <div class="s-code"><button id="s-copy">复制</button><pre id="s-command"></pre></div>
+          <div class="s-row s-links" id="s-links"></div>
+        </div>
+        <div class="s-side">
+          <div class="s-meta">02　/　反例与追问</div>
+          <h2 id="s-probe"></h2>
+          <p id="s-tip"></p>
+          <div class="s-row s-links"><a id="s-read"></a><a id="s-speak">90 秒答辩 →</a></div>
+        </div>
+      </div>
+      <div class="s-result">
+        <div class="s-row"><h2 id="s-proof"></h2><div class="s-row">
+          <button id="s-load" class="major"></button><input id="s-file" type="file" hidden accept=".json"><button id="s-clear" hidden>还原</button>
+        </div></div>
+        <div id="s-error" role="alert"></div>
+        <div id="s-evidence"></div>
+      </div>
+      <div class="s-record">
+        <label for="s-log"><b>我的实验记录</b>　<span id="s-local"></span></label>
+        <textarea rows="4" id="s-log" placeholder="我的预测和理由&#10;机器、命令、原始记录路径、实测值&#10;哪一点和预期不同？打算怎么排查？"></textarea>
+      </div>
+    </div>
+    <div id="s-paths" hidden>
+      <div class="s-meta">STUDY PLAN　 /　 先修与成果</div><h1>学习顺序与阶段目标</h1>
+      <a href="#reading">查阅两册对照表与学习时间估算 →</a><div class="s-filters" id="s-tracks"></div>
+      <div class="s-blueprint"><div id="s-plan-note"></div><a class="s-cta" id="s-next"></a></div>
+      <div id="s-plan"></div>
+    </div>
+    <div id="s-talk" hidden>
+      <div class="s-meta">INTERVIEW　 /　 口述与复盘</div><h1>把证据讲清楚</h1>
+      <div class="s-row s-questionbar"><select id="s-question" aria-label="面试课次"></select><button id="s-weaker">优先抽未通过的题</button></div>
+      <div class="s-blueprint">
+        <div><span class="s-meta">第一问</span><h2 id="s-ask"></h2></div>
+        <div class="s-time"><output id="s-timer">01:30</output><button class="major" id="s-start">开始计时</button> <button id="s-reset">重置</button></div>
+      </div>
+      <label for="s-draft">先脱稿回答，再记下要点。计时器只计时，不录音。</label>
+      <textarea rows="5" id="s-draft" placeholder="我解决了什么，做了哪项对照？&#10;能证明什么，不能证明什么？"></textarea>
+      <div class="s-row"><button class="major" id="s-reveal">查看追问与评分依据</button><a id="s-back">回教材查证 ↗</a></div>
+      <div id="s-review" hidden><h2 id="s-follow"></h2><p>对照回答逐项检查，只勾选论述清楚且有依据的项目。改变输入条件，次日再次作答。</p><div id="s-rubric"></div><p id="s-grade"></p></div>
+    </div>
+    <div id="s-design" hidden><div class="s-meta">SYSTEM DESIGN　 /　 TURNLAB 3.0</div><!--design--></div>
+    <div class="s-footer s-row"><span>TurnLab　/　Agent × AI Infra　·　03</span><a href="#lab">进入 V2 实验回放 ↗</a><a href="#paths">学习路线 ↑</a></div>
+  </div>
+</div>

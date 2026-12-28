@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>旋转位置学案 · TurnLab</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#142f48;--blue:#15558e;--aqua:#126961;--line:#8ca6ba;--tint:#e8f2fb;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{margin:0;color:var(--ink);font:11pt/1.62 "Songti SC",SimSun,"Noto Serif CJK SC",serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{position:relative;width:210mm;height:296mm;padding:11.5mm 16mm 0;break-after:page;background:white}
+article:last-child{break-after:auto}
+header,footer,.title,.identity{display:flex;align-items:center;justify-content:space-between}
+header,footer{font:9.5pt/1.4 var(--sans);color:var(--blue)}
+header{border-bottom:1.2pt solid currentColor;padding-bottom:2mm;letter-spacing:.055em}
+header strong{font:700 12pt Arial,sans-serif;letter-spacing:.012em;margin-right:4mm}
+header .brand{display:flex;align-items:center}
+.mark{width:4mm;height:4mm;background:linear-gradient(90deg,transparent 43%,white 43% 57%,transparent 57%),
+  linear-gradient(transparent 43%,white 43% 57%,transparent 57%),var(--blue);margin-right:2mm}
+footer{position:absolute;bottom:9.5mm;left:16mm;right:16mm;border-top:.6pt solid var(--line);
+  padding-top:1.9mm;font-size:9pt;letter-spacing:.04em}
+.title{margin:4.7mm 0 3mm}
+h1{margin:0;letter-spacing:.045em;font:bold 22pt/1.3 "Songti SC",SimSun,serif;color:#113d69}
+h2{display:flex;align-items:center;gap:3mm;color:var(--blue);font:600 13pt/1.45 var(--sans);margin:5.6mm 0 2.3mm}
+h2::after{content:"";flex:1;height:.5pt;background:#a2bacc}
+h2 .number{border-right:1.5pt solid currentColor;padding-right:3mm;font:700 13pt/1 Arial}
+p{margin:2mm 0 0}
+b{font:600 10.5pt/1.5 var(--sans);color:var(--blue)}
+.note,.identity{font:9.5pt/1.55 var(--sans);color:#2b4961}
+.note{margin-top:2.1mm}
+.identity{gap:6mm}
+.line{display:inline-block;height:1.2em;width:17mm;margin:0 1mm;border-bottom:.55pt solid #52738c;vertical-align:bottom}
+.short{width:10mm}.long{width:28mm}
+.write{height:8mm;border-bottom:.55pt solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:center;font:10.5pt/1.3 var(--sans);font-variant-numeric:tabular-nums}
+th,td{border:.6pt solid var(--line);height:7.9mm;padding:.7mm 1mm}
+th{background:#eef4f9;color:#164b77;font-size:10pt;font-weight:500}
+thead th{border-bottom-color:#65839e}
+.sheet{margin-top:2.5mm}
+.sheet td{height:8.4mm}
+figure{margin:0;text-align:center;font:10pt/1.5 var(--sans)}
+.triplet{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:4mm 0 3mm}
+.triplet svg{display:block;width:100%;height:42mm}
+figcaption{font-weight:600;color:var(--blue)}
+.eq{background:#eff6fc;text-align:center;padding:2mm;font:12pt/1.5 Georgia,serif}
+.note{color:#36526a}
+.idline{margin-top:2mm;text-align:right;color:var(--blue)}
+article:nth-child(2) h2{margin-top:4.4mm}
+.answer{font-size:10.5pt;line-height:1.55}
+.answer h2{margin-top:3mm;margin-bottom:1.7mm}
+.answer .triplet{margin:2mm auto}
+.answer .title{margin-bottom:2.4mm}
+.answer table{font-size:10pt}
+.answer td,.answer th{height:6.8mm}
+.answer svg{height:34mm}
+.hint{background:#eff6fc;padding:2mm 3.4mm;font:10pt/1.65 var(--sans);border-left:2pt solid var(--blue);margin-top:3mm}
+pre{font:9.5pt/1.5 Menlo,monospace;padding:2mm;background:#f1f6fa;text-align:center;margin:2mm 0}
+@media screen{body{background:#cad5de}article{margin:5mm auto}}
+</style></head><body>
+<article>
+<main>
+<div class="title"><h1>位置与转角</h1><div class="identity"><span>姓名<i class="line"></i></span><span>日期<i class="line"></i></span></div></div>
+<p>位置从 0 起算。已保存前 3 项的键，接着计算位置 3、4。设旋转前的查询和各键均为 (1, 0)，位置每增加 1，向量就绕原点逆时针转一个直角。以位置 4 的查询为例，研究内积与位置差的关系。</p>
+<h2><span class="number">01</span>标出位置</h2>
+<p>把下表补充完整。在每行中，圈出查询使用的编号，在旧键 1 和新键 3 使用的编号下分别画一条线。表头各列始终对应原序列中的同一项。</p>
+<table class="sheet"><thead><tr><th>计算转角所用的编号</th><th>位置 0</th><th>位置 1</th><th>位置 2</th><th>位置 3</th><th>位置 4</th></tr></thead>
+<tbody><tr><th>甲　沿用原编号</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th>乙　全部加 7</th><td>7</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>丙　仅后缀从 0 起算</th><td>0</td><td></td><td></td><td>0</td><td></td></tr></tbody></table>
+<h2><span class="number">02</span>画出向量</h2>
+<p>在各图中，从原点画出查询与旧键 1。用实线和实心点表示查询，用虚线和空心圆表示键。两者重合时将空心圆画在实心点的外面。</p>
+<div class="triplet" id="blanks"></div>
+<table><thead><tr><th>方法</th><th>查询编号 m</th><th>旧键编号 n</th><th>n − m</th><th>内积</th></tr></thead>
+<tbody><tr><th>甲</th><td></td><td></td><td></td><td></td></tr><tr><th>乙</th><td></td><td></td><td></td><td></td></tr><tr><th>丙</th><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h2><span class="number">03</span>由旧键换成新键</h2>
+<p>若改取位置 3 的新键，甲、乙、丙三种方法所得的位置差分别是多少？只用新键作检验，能否发现丙的编号有误？说明理由。</p>
+<div class="write"></div><div class="write"></div>
+</main></article>
+<article>
+<main>
+<div class="title"><h1>内积与生成结果</h1><b>实验篇　第 05、11 课</b></div>
+<p>将“页长 2 位置 13 求”这五个词元送入双层解码器。只取第一个输出词元。记全量计算为甲，复用开头两个位置、将后缀从 0 重新编号的计算为丙。页表顺序和可见范围保持不变。</p>
+<h2><span class="number">04</span>预测变化的范围</h2>
+<p>取第一层第 0 个查询头。用末项“求”作查询，按原有次序与五个键分别作内积。先填写两行位置差，再预测哪些内积可能改变。打开“模型”，选择“例二　换题面”核对。</p>
+<table class="sheet"><thead><tr><th>原位置</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><th>词元</th><td>页长</td><td>2</td><td>位置</td><td>13</td><td>求</td></tr>
+<tr><th>甲　n − m</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>丙　n − m</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>甲　内积</th><td>−15.726</td><td>32.094</td><td>−12.077</td><td>−9.512</td><td>−12.959</td></tr>
+<tr><th>丙　内积</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p>在同一行中，把各个内积除以 √8，分别取指数，再除以这些指数的和。若其中某项的内积不变，它的权重是否一定不变？位置 2 与 3 的权重之比又怎样？</p>
+<div class="write"></div><div class="write"></div>
+<h2><span class="number">05</span>检验计算结果</h2>
+<p>设全量计算的一项词表分数为 x，待测分数为 y。规定每项均满足下式时，一道题的分数检验通过。先核对本题的首选词元，再点击“比较两组 224 题”，按行记录结果。</p>
+<p class="eq">|y − x| ≤ 0.00003 + 0.00003 × |x|</p>
+<table class="sheet"><thead><tr><th>复用长度</th><th>编号方法</th><th>分数通过题数</th><th>首选相同题数</th><th>仅查首选漏检数</th></tr></thead>
+<tbody><tr><td>4</td><td>全部加 7</td><td></td><td></td><td></td></tr>
+<tr><td>4</td><td>后缀归零</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>后缀归零</td><td></td><td></td><td></td></tr></tbody></table>
+<h2><span class="number">06</span>设计一项检验</h2>
+<p>一个程序只在单独读入一个词元时漏加偏移量。用尽可能短的序列检出它，写出输入及正确结果。取第一对分量每步转 1 弧度。</p>
+<div class="write"></div><div class="write"></div>
+</main></article>
+<article class="answer">
+<main>
+<div class="title"><h1>参考解答</h1><b>先独立作答，再逐项核对</b></div>
+<h2><span class="number">01 / 02</span>位置编号与单位圆</h2>
+<p>甲、乙、丙所用的五个编号依次为 (0, 1, 2, 3, 4)、(7, 8, 9, 10, 11)、(0, 1, 2, 0, 1)。下图分别画出位置 4 的查询和位置 1 的旧键。乙中两向量都比甲多转了七个直角。</p>
+<div class="triplet" id="answers"></div>
+<table id="circle"><thead><tr><th>方法</th><th>查询编号 m</th><th>旧键编号 n</th><th>n − m</th><th>内积</th></tr></thead>
+<tbody><tr><th>甲</th><td>4</td><td>1</td><td>−3</td><td>0</td></tr><tr><th>乙</th><td>11</td><td>8</td><td>−3</td><td>0</td></tr><tr><th>丙</th><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<h2><span class="number">03</span>两支向量共同旋转</h2>
+<p>换成新键 3 后，位置差分别为 3 − 4、10 − 11、0 − 1，均为 −1。丙中查询与新键都少转了三个直角，内积仍为 0。只查新键会漏掉这个错误。</p>
+<h2><span class="number">04</span>归一化分母</h2>
+<p>甲的位置差为 (−4, −3, −2, −1, 0)，丙为 (−2, −1, −2, −1, 0)。丙的内积近似为 <span id="dots">(−6.939, 29.122, −12.077, −9.512, −12.959)</span>。最后三项不变，前两项改变了归一化分母，因而后三项的权重也改变了。位置 2 与 3 的权重相除，分母约去，两种方法所得的比值均约为 0.404。</p>
+<h2><span class="number">05</span>首选词元相同的反例</h2>
+<p>页长为 2，位置为 13，复用长度为 2 时，甲、丙都选出 6。丙的 64 个分数却全部超差。以下各行都在同一组 224 道题上计算，只比较生成的第一项。</p>
+<table id="result"><thead><tr><th>复用长度</th><th>编号方法</th><th>分数通过题数</th><th>首选相同题数</th><th>仅查首选漏检数</th></tr></thead><tbody>
+<tr><td>4</td><td>全部加 7</td><td>224</td><td>224</td><td>0</td></tr>
+<tr><td>4</td><td>后缀归零</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>后缀归零</td><td>0</td><td>17</td><td>17</td></tr></tbody></table>
+<h2><span class="number">06</span>单词元检验</h2>
+<p>先保存一个位置，再单独读入向量 (1, 0)。它的原位置为 1，正确结果是 (cos 1, sin 1)，错误结果是 (1, 0)。若未保存前缀，原位置与后缀下标都是 0，便不能揭示这种错误。</p>
+<div class="hint">在工程根目录复验　<code>python -m turnlab.position --verify examples/position.json</code></div>
+</main></article>
+<script>
+const labels=['甲　原编号','乙　全部加 7','丙　仅后缀归零']
+function vector(n,key){
+  const x=[57,0,-57,0][n%4], y=[0,-57,0,57][n%4], color=key?'#a34312':'#134f99'
+  return `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${color}" stroke-width="3" ${key?'stroke-dasharray="4 5"':''}/>
+    <circle cx="${x}" cy="${y}" r="${key?7:3.3}" stroke="${color}" stroke-width="2" fill="${key?'none':color}"/>`
+}
+function graph(i,answers){
+  const lines=answers?vector([4,11,1][i],false)+vector([1,8,1][i],true):''
+  return `<figure><figcaption>${labels[i]}</figcaption><svg viewBox="-80 -80 160 160" role="img" aria-label="${labels[i]}的单位圆">
+    <g stroke="#849eb0" stroke-width="1" fill="none"><circle r="57"/><path d="M-72 0H72l-5 -3m5 3l-5 3 M0 72V-72l-3 5m3 -5l3 5"/></g>
+    <g font-family="Georgia" font-size="14" font-style="italic" fill="#305675"><text x="67" y="15">x</text><text x="9" y="-63">y</text></g>
+    <circle r="1.7" fill="#142f48"/>${lines}</svg></figure>`
+}
+for(const id of ['blanks','answers'])document.getElementById(id).innerHTML=labels.map((_,i)=>graph(i,id==='answers')).join('')
+document.querySelectorAll('article').forEach((part,i)=>{
+  part.insertAdjacentHTML('afterbegin',`<header><span class="brand"><span class="mark"></span><strong>TurnLab</strong>原理篇与实验篇　联读学案</span><span>旋转位置编码　 /　 第 6、20 章</span></header>`)
+  part.insertAdjacentHTML('beforeend',`<footer><span>从平面旋转到相对位置　 ·　 ${['纸笔作图','模型实验','解答与检验'][i]}</span><span>第 ${i+1} 页　共 3 页</span></footer>`)
+})
+</script></body></html>

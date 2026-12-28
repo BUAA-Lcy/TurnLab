@@ -1,0 +1,6 @@
+# Keep generated texts and scripts portable, including on Windows.
+* text=auto eol=lf
+# Preserve the exact exported datasets, model and printouts.
+*.csv -text
+*.npz binary
+*.pdf binary

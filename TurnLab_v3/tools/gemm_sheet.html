@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>矩阵乘法实验学案 · TurnLab</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#142f48;--blue:#15558e;--aqua:#126961;--line:#8ca6ba;--tint:#e8f2fb;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{margin:0;color:var(--ink);font:11pt/1.62 "Songti SC",SimSun,"Noto Serif CJK SC",serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{position:relative;width:210mm;height:296mm;padding:11.5mm 16mm 0;break-after:page;background:white}
+article:last-child{break-after:auto}
+header,footer,.title,.identity,.mats,.strips{display:flex;align-items:center;justify-content:space-between}
+header,footer{font:9.5pt/1.4 var(--sans);color:var(--blue)}
+header{border-bottom:1.2pt solid currentColor;padding-bottom:2mm;letter-spacing:.055em}
+header strong{font:700 12pt Arial,sans-serif;letter-spacing:.012em;margin-right:4mm}
+header .brand{display:flex;align-items:center}
+.mark{width:4mm;height:4mm;background:linear-gradient(90deg,transparent 43%,white 43% 57%,transparent 57%),
+  linear-gradient(transparent 43%,white 43% 57%,transparent 57%),var(--blue);margin-right:2mm}
+footer{position:absolute;bottom:9.5mm;left:16mm;right:16mm;border-top:.6pt solid var(--line);
+  padding-top:1.9mm;font-size:9pt;letter-spacing:.04em}
+.title{margin:4.7mm 0 3mm}
+h1{margin:0;letter-spacing:.045em;font:bold 22pt/1.3 "Songti SC",SimSun,serif;color:#113d69}
+h2{display:flex;align-items:center;gap:3mm;color:var(--blue);font:600 13pt/1.45 var(--sans);margin:5.6mm 0 2.3mm}
+h2::after{content:"";flex:1;height:.5pt;background:#a2bacc}
+h2 .number{border-right:1.5pt solid currentColor;padding-right:3mm;font:700 13pt/1 Arial}
+p{margin:2mm 0 0}
+b{font:600 10.5pt/1.5 var(--sans);color:var(--blue)}
+.note,.identity{font:9.5pt/1.55 var(--sans);color:#2b4961}
+.note{margin-top:2.1mm}
+.identity{gap:6mm}
+.line{display:inline-block;height:1.2em;width:17mm;margin:0 1mm;border-bottom:.55pt solid #52738c;vertical-align:bottom}
+.short{width:10mm}.long{width:28mm}
+.write{height:8mm;border-bottom:.55pt solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:center;font:10.5pt/1.3 var(--sans);font-variant-numeric:tabular-nums}
+th,td{border:.6pt solid var(--line);height:7.9mm;padding:.7mm 1mm}
+th{background:#eef4f9;color:#164b77;font-size:10pt;font-weight:500}
+thead th{border-bottom-color:#65839e}
+.sheet{margin-top:2.5mm}
+.sheet td{height:8.4mm}
+.mats{justify-content:space-evenly;gap:2mm;margin:3mm 0}
+.mats figure{display:flex;gap:3.2mm;margin:0;align-items:center}
+.mats table{width:auto;font:12pt/1.2 Georgia,serif}
+.mats td{width:11mm;height:8.3mm;padding:0}
+.mats figcaption,.symbol{color:var(--blue);font:italic 15pt Georgia,serif}
+.symbol{font-style:normal}
+.a td{background:var(--tint);font-weight:bold}
+.b{background:#e3f1ee;color:#0a5751;font-weight:bold}
+.c{background:#e0e9f6;outline:1.3pt solid #154f8c;outline-offset:-.55pt}
+.smallmatrix td{width:8.5mm;height:7.6mm}
+.blockgrid td:nth-child(2),.blockgrid td:nth-child(4){border-right:1.3pt solid #184f7b}
+.blockgrid tr:nth-child(2) td{border-bottom:1.3pt solid #184f7b}
+.formula{text-align:center;font:12pt/1.6 Georgia,serif;margin:2.6mm 0}
+.formula .line{width:12mm;vertical-align:baseline}
+code,pre{font-family:Menlo,Consolas,monospace}
+code{font-size:9pt}
+pre{margin:2.2mm 0;background:#f0f5f9;padding:2mm 3mm;border-left:2pt solid var(--blue);
+  font-size:9.1pt;line-height:1.45;color:#153f65}
+.strips{gap:4mm;justify-content:flex-start;margin:1.8mm 0 0}
+.strip{display:flex;align-items:center;font:italic 11pt Georgia,serif;gap:2mm}
+.strip strong{display:block;width:16mm;font-weight:normal}
+.band{display:inline-block;box-sizing:content-box;border:.65pt solid #265a85;width:48mm;height:5mm;
+  background:repeating-linear-gradient(90deg,#cce2f3 0 2.8mm,#6896b7 2.8mm 3mm)}
+.band.tail{margin-left:-2.25mm;border-left:1.25pt solid #265a85;
+  background:linear-gradient(90deg,#25766e 0 2.9mm,transparent 2.9mm),
+   repeating-linear-gradient(90deg,#f5f8fb 0 2.8mm,#9cabb8 2.8mm 3mm)}
+.stripnote{margin-left:auto;width:52mm;font:9.5pt/1.5 var(--sans);color:#305675}
+.data th,.data td{height:7.5mm;font-size:9.45pt}
+.data tr th:first-child{width:29mm}
+.data tbody th{font-family:Menlo,Consolas,monospace;font-size:9pt}
+.data td:nth-of-type(4),.data thead tr:first-child th:last-child,.data thead tr:last-child th:nth-child(4){border-left:1.2pt solid #5b819e}
+.data thead tr:first-child th:last-child{background:#e7f2f0;color:var(--aqua)}
+.data thead tr:last-child th:first-child{width:auto}
+.summary{font-size:10.9pt}
+.lab .title+h2{margin-top:3.5mm}
+.lab .sheet td,.lab .sheet th,.lab .write{height:7mm}
+.summary th,.summary td{height:7.35mm}
+.summary h2{margin-top:4.5mm}
+.summary .passage{border-left:2pt solid var(--aqua);padding-left:3mm;color:#204943;margin:3mm 0 0}
+.summary .passage b{color:var(--aqua)}
+@media screen{body{background:#dbe4eb}article{box-shadow:0 3px 22px #6b82962e;margin:6mm auto}}
+</style>
+</head>
+<body>
+
+<article>
+<header><span class="brand"><i class="mark"></i><strong>TurnLab</strong>并行计算</span><span>矩阵乘法　·　纸笔推演</span></header>
+<main>
+<div class="title"><h1>矩阵乘法实验学案</h1><div class="identity"><span>姓名<i class="line long"></i></span><span>日期<i class="line long"></i></span></div></div>
+<p>把一个内积拆成两轮来算，怎样把两轮的结果合起来？以下各矩阵的行号、列号都从 0 开始。</p>
+
+<h2><span class="number">01</span>从一个内积到四个部分和</h2>
+<p>设 C = AB。按顺序把 A 的第 1 行和 B 的第 0 列中的数配对，求出 C(1, 0)，填入右表标出的格中。再求其余三个数，填完右表。</p>
+<div class="mats">
+<figure><figcaption>A</figcaption><table id="basic-a">
+<tr><td>2</td><td>5</td><td>7</td></tr>
+<tr class="a"><td>3</td><td>6</td><td>8</td></tr>
+</table></figure>
+<span class="symbol">×</span>
+<figure><figcaption>B</figcaption><table id="basic-b">
+<tr><td class="b">1</td><td>2</td></tr>
+<tr><td class="b">0</td><td>−1</td></tr>
+<tr><td class="b">3</td><td>1</td></tr>
+</table></figure>
+<span class="symbol">=</span>
+<figure><figcaption>C</figcaption><table>
+<tr><td></td><td></td></tr>
+<tr><td class="c"></td><td></td></tr>
+</table></figure>
+</div>
+<div class="formula">C(1, 0) = <i class="line"></i> × <i class="line"></i> + <i class="line"></i> × <i class="line"></i> + <i class="line"></i> × <i class="line"></i> = <i class="line"></i></div>
+<p>改为每轮取两个位置，末轮不足处补零。把四个数的计算过程写在同一张表里。</p>
+<table class="sheet">
+<thead><tr><th>计算过程</th><th>C(0, 0)</th><th>C(0, 1)</th><th>C(1, 0)</th><th>C(1, 1)</th></tr></thead>
+<tbody><tr><th>第一轮结束时的和</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>第二轮增加的数</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>第二轮结束时的和</th><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p><b>检查</b>　有人算得 C(1, 0) = 24。他可能漏掉了哪一步？</p>
+<div class="write"></div>
+
+<h2><span class="number">02</span>右下角的一块</h2>
+<p>给 A 添一行，给 B 添三列。把 C 划分成 2 行 2 列的方块。右表用粗线标出分界，右下角一块只有一个位置有效。</p>
+<div class="mats smallmatrix">
+<figure><figcaption>A</figcaption><table id="edge-a">
+<tr><td>2</td><td>5</td><td>7</td></tr><tr><td>3</td><td>6</td><td>8</td></tr>
+<tr class="a"><td>1</td><td>−1</td><td>2</td></tr>
+</table></figure>
+<span class="symbol">×</span>
+<figure><figcaption>B</figcaption><table id="edge-b">
+<tr><td>1</td><td>2</td><td>0</td><td>1</td><td class="b">−2</td></tr>
+<tr><td>0</td><td>−1</td><td>1</td><td>2</td><td class="b">3</td></tr>
+<tr><td>3</td><td>1</td><td>2</td><td>0</td><td class="b">1</td></tr>
+</table></figure>
+<span class="symbol">=</span>
+<figure><figcaption>C</figcaption><table class="blockgrid">
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td class="c"></td></tr>
+</table></figure>
+</div>
+<p>求 C(2, 4)。每轮仍取两个位置，把补上的零记作 0*。将最后的和填入右表相应的格中。</p>
+<table class="sheet">
+<thead><tr><th>轮次</th><th>A 中的一对数</th><th>B 中的一对数</th><th>本轮增加的数</th><th>部分和</th></tr></thead>
+<tbody><tr><th>第一轮</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>第二轮</th><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p><b>计数</b>　每个输出块所需的输入只读一次，各块分别计数。补零不读，越界不写。<br>计算整个 C，共读 A<i class="line"></i>个数，读 B<i class="line"></i>个数，写 C<i class="line"></i>个数。</p>
+</main>
+<footer><span>TurnLab　·　矩阵乘法实验学案</span><span>1　/　3</span></footer>
+</article>
+
+<article class="lab">
+<header><span class="brand"><i class="mark"></i><strong>TurnLab</strong>并行计算</span><span>矩阵乘法　·　数据与实验</span></header>
+<main>
+<div class="title"><h1>多一列，计算量怎样变？</h1><span class="note">实验前先写出预测</span></div>
+<h2><span class="number">03</span>从 16 列到 17 列</h2>
+<p>取 A 为 128 阶方阵，B 有 128 行 N 列。每个输出块有 16 行 16 列，每轮沿内积方向取 16 项。</p>
+<div class="strips">
+<div>
+<div class="strip"><strong>N = 16</strong><i class="band"></i></div>
+<div class="strip" style="margin-top:1.6mm"><strong>N = 17</strong><i class="band"></i><i class="band tail"></i></div>
+</div>
+<div class="stripnote">每小格表示一列。第二行图中，深色格为新增的一列，右侧空格为补齐的位置。</div>
+</div>
+<p>按第 02 题的规则计数。输入每个数占 2 字节，输出每个数占 4 字节，只写一次。计算读写请求的总字节数 Q，按 1 KiB = 1 024 B 换算。再求补齐后全部乘加槽位中有效乘加所占的比例。</p>
+<table class="sheet">
+<thead><tr><th>N</th><th>横向块数</th><th>读 A（个）</th><th>读 B（个）</th><th>写 C（个）</th><th>Q（KiB）</th><th>有效比例</th></tr></thead>
+<tbody><tr><th>16</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>17</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p><b>预测</b>　用共享内存分块时，读 A 的次数和整批用时是否会按同一比例变化？写出理由。</p>
+<div class="write"></div>
+
+<h2><span class="number">04</span>同一张显卡上的对照实验</h2>
+<p>在装有 nvcc、NumPy 和 CUDA 版 PyTorch 的 Linux 机器上，进入项目根目录。两次只改变 N，保持软件版本与显卡负载条件一致。更换显卡时另用一张记录表。</p>
+<pre>for n in 16 17; do
+  python -m turnlab.gemm_bench run --m 128 --n "$n" --k 128 \
+    --repeat 30 --inner 20 --out "runs/gemm-$n" || break
+done</pre>
+<div class="identity"><span>显卡<i class="line long"></i></span><span>驱动<i class="line"></i></span><span>nvcc<i class="line"></i></span><span>PyTorch<i class="line"></i></span></div>
+<p>预热 6 轮后计时 30 轮。计时期间，每轮每种方法连续调用 20 次，取平均用时为一个样本。逐元素核对通过后再填表。设中位数为 t 毫秒，每列分摊用时为 t × 1 000 ÷ N 微秒。</p>
+<table class="sheet data">
+<thead><tr><th rowspan="2">方法</th><th colspan="3">N = 16</th><th colspan="3">N = 17</th></tr>
+<tr><th>中位数 / ms</th><th>P95 / ms</th><th>每列 / μs</th><th>中位数 / ms</th><th>P95 / ms</th><th>每列 / μs</th></tr></thead>
+<tbody>
+<tr><th>direct</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>shared</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>register</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>wmma</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>cublas</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p><b>讨论</b>　选一种方法，比较整批与每列的用时变化。若每列用时减少，能否断定请求更早完成？</p>
+<div class="write"></div><div class="write"></div>
+</main>
+<footer><span>TurnLab　·　矩阵乘法实验学案</span><span>2　/　3</span></footer>
+</article>
+
+<article class="summary">
+<header><span class="brand"><i class="mark"></i><strong>TurnLab</strong>并行计算</span><span>矩阵乘法　·　参考解答</span></header>
+<main>
+<div class="title"><h1>参考解答</h1><span class="note">先核对中间步骤，再核对结果</span></div>
+<h2><span class="number">01</span>一行与一列的内积</h2>
+<p>取 A 的第 1 行和 B 的第 0 列，得 C(1, 0) = 3 × 1 + 6 × 0 + 8 × 3 = 27。其余三处同理。</p>
+<table class="sheet" id="sums">
+<thead><tr><th>计算过程</th><th>C(0, 0)</th><th>C(0, 1)</th><th>C(1, 0)</th><th>C(1, 1)</th></tr></thead>
+<tbody><tr><th>第一轮结束时的和</th><td>2</td><td>−1</td><td>3</td><td>0</td></tr>
+<tr><th>第二轮增加的数</th><td>21</td><td>7</td><td>24</td><td>8</td></tr>
+<tr><th>第二轮结束时的和</th><td>23</td><td>6</td><td>27</td><td>8</td></tr></tbody>
+</table>
+<p>若第二轮开始前把部分和清零，便只剩 8 × 3 = 24。还须加上第一轮所得的 3。</p>
+
+<h2><span class="number">02</span>补零与有效读写</h2>
+<p>输出共 3 行 5 列，纵向分成 2 组，横向分成 3 组。右下角只有 C(2, 4) 需要写回。</p>
+<table class="sheet" id="corner">
+<thead><tr><th>轮次</th><th>A 中的一对数</th><th>B 中的一对数</th><th>本轮增加的数</th><th>部分和</th></tr></thead>
+<tbody><tr><th>第一轮</th><td>1，−1</td><td>−2，3</td><td>−5</td><td>−5</td></tr>
+<tr><th>第二轮</th><td>2，0*</td><td>1，0*</td><td>2</td><td>−3</td></tr></tbody>
+</table>
+<p>A 的每个元素要供横向 3 个块使用，故读 A 共 3 × 3 × 3 = 27 个数。同理，读 B 共 3 × 5 × 2 = 30 个数。只写有效位置，共写 3 × 5 = 15 个数。矩阵中原有的零仍须读入。</p>
+
+<h2><span class="number">03</span>怎样计算分块的代价</h2>
+<p>输出纵向有 128 ÷ 16 = 8 块。设横向有 g 块，则读 A 共 128² × g 个数，读 B 共 128 × N × 8 个数。将两个读数相加，乘以 2，再加上 4 × 128 × N，就得到以字节为单位的 Q。</p>
+<table class="sheet" id="requests">
+<thead><tr><th>N</th><th>横向块数</th><th>读 A（个）</th><th>读 B（个）</th><th>写 C（个）</th><th>Q（KiB）</th><th>有效比例</th></tr></thead>
+<tbody><tr><th>16</th><td>1</td><td>16 384</td><td>16 384</td><td>2 048</td><td>72</td><td>100%</td></tr>
+<tr><th>17</th><td>2</td><td>32 768</td><td>17 408</td><td>2 176</td><td>106.5</td><td>53.125%</td></tr></tbody>
+</table>
+<p>行数与内积长度都是 16 的倍数，只需沿列方向补齐。17 列要按 32 列分配槽位，有效比例为 <span style="white-space:nowrap">17 ÷ 32 = 53.125%</span>。读 A 的次数加倍，总请求量却只增至原来的约 1.48 倍。</p>
+
+<h2><span class="number">04</span>怎样解释实测结果</h2>
+<p>每种方法在两组中应分别核对 2 048 和 2 176 个输出。把各组的 30 个样本从小到大排列，中位数为第 15、16 项的平均值，P95 取第 29 项。须依据本机的原始记录填写用时。</p>
+<p><b>比较</b>　shared 和 register 都计算 16 × 16 的输出块。前者每个线程计算一个数，后者每个线程计算四个数。两者对输入的有效读取请求相同，片上取数和部分和的保存方式却有差别。</p>
+<p class="passage"><b>结论的范围</b>　缓存命中、并行程度及提交间隔都会影响用时，不能由请求量推算加速比。每列分摊的时间也不包含请求等待成批的时间。比较请求的总用时，还要记录请求的到达时刻和完成时刻。</p>
+</main>
+<footer><span>TurnLab　·　矩阵乘法实验学案</span><span>3　/　3</span></footer>
+</article>
+
+</body>
+</html>

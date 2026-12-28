@@ -1,0 +1,325 @@
+{
+  "config": {
+    "case": "prefill",
+    "policy": "both",
+    "repeat": 1,
+    "timeout_ms": 100,
+    "fault": "conflict",
+    "backend": "rule",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "turnlab-local",
+    "model_timeout_s": 30.0
+  },
+  "summary": {
+    "serial": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "median_ms": 79.0783,
+      "p95_ms": 79.0783,
+      "mean_ms": 79.0783,
+      "cancelled": 0,
+      "stale_dropped": 0,
+      "timeouts": 0,
+      "errors": 0,
+      "rejected": 0
+    },
+    "parallel": {
+      "n": 1,
+      "correct": 0,
+      "accuracy": 0.0,
+      "median_ms": 38.8698,
+      "p95_ms": 38.8698,
+      "mean_ms": 38.8698,
+      "cancelled": 0,
+      "stale_dropped": 0,
+      "timeouts": 0,
+      "errors": 0,
+      "rejected": 0
+    }
+  },
+  "runs": [
+    {
+      "case": "prefill",
+      "policy": "serial",
+      "repeat": 1,
+      "version": 1,
+      "answer": null,
+      "expected": "prefill",
+      "status": "inconclusive",
+      "evidence": [],
+      "ok": false,
+      "latency_ms": 79.0783,
+      "tool_span_ms": 78.9912,
+      "evidence_span_ms": 79.019,
+      "drain_ms": 0.017,
+      "trace": [
+        {
+          "t_ms": 0.0285,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0358,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 12.2257,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 12.2324,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 32.4108,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 32.4179,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 60.6473,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 60.6557,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 68.8457,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 68.8634,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8831,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 68.8862,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 79.0478,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 512
+          }
+        },
+        {
+          "t_ms": 79.0766,
+          "event": "abstain",
+          "version": 1,
+          "status": "inconclusive",
+          "answer": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "case": "prefill",
+      "policy": "parallel",
+      "repeat": 1,
+      "version": 1,
+      "answer": null,
+      "expected": "prefill",
+      "status": "inconclusive",
+      "evidence": [],
+      "ok": false,
+      "latency_ms": 38.8698,
+      "tool_span_ms": 38.7768,
+      "evidence_span_ms": 38.8041,
+      "drain_ms": 0.0152,
+      "trace": [
+        {
+          "t_ms": 0.0284,
+          "event": "observe",
+          "version": 1
+        },
+        {
+          "t_ms": 0.0478,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "queue"
+        },
+        {
+          "t_ms": 0.0641,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "prefill"
+        },
+        {
+          "t_ms": 0.114,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "tool"
+        },
+        {
+          "t_ms": 0.2869,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "release"
+        },
+        {
+          "t_ms": 8.4574,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "release",
+          "row": {
+            "id": "K84/v1/release",
+            "version": 1,
+            "metric": "release",
+            "before": "r13",
+            "now": "r13"
+          }
+        },
+        {
+          "t_ms": 13.2143,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "queue",
+          "row": {
+            "id": "K84/v1/queue",
+            "version": 1,
+            "metric": "queue_ms",
+            "before": 10,
+            "now": 14
+          }
+        },
+        {
+          "t_ms": 20.3695,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "prefill",
+          "row": {
+            "id": "K84/v1/prefill",
+            "version": 1,
+            "metric": "prefill_ms",
+            "before": 40,
+            "now": 141
+          }
+        },
+        {
+          "t_ms": 28.566,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "tool",
+          "row": {
+            "id": "K84/v1/tool",
+            "version": 1,
+            "metric": "tool_ms",
+            "before": 30,
+            "now": 38
+          }
+        },
+        {
+          "t_ms": 28.6085,
+          "event": "decide_start",
+          "version": 1,
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.6273,
+          "event": "decide_end",
+          "version": 1,
+          "proposal": {
+            "stage": "prefill",
+            "evidence": "K84/v1/prefill"
+          },
+          "attempt": 1
+        },
+        {
+          "t_ms": 28.63,
+          "event": "tool_start",
+          "version": 1,
+          "tool": "probe/prefill"
+        },
+        {
+          "t_ms": 38.8259,
+          "event": "tool_end",
+          "version": 1,
+          "tool": "probe/prefill",
+          "row": {
+            "id": "K84/v1/probe/prefill",
+            "version": 1,
+            "metric": "uncached_prompt_tokens",
+            "before": 512,
+            "now": 512
+          }
+        },
+        {
+          "t_ms": 38.8682,
+          "event": "abstain",
+          "version": 1,
+          "status": "inconclusive",
+          "answer": null,
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

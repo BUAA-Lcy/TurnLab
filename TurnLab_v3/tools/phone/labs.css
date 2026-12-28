@@ -1,0 +1,56 @@
+.phone-lab {
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  line-height: 1.55;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 14px;
+}
+.phone-lab .ml-caption { color: var(--muted); font-size: 14px }
+.phone-lab .ml-box { border: 1px solid var(--line); background: var(--paper); padding: 12px; border-radius: 15px }
+.phone-lab .ml-pair { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap }
+.phone-lab .ml-pair strong { color: var(--ink); font-weight: 650 }
+.phone-lab .ml-pair + .ml-pair { padding-top: 7px }
+.phone-lab .ml-controls,.phone-lab .ml-presets { display: flex; gap: 5px }
+.phone-lab .ml-controls { background: var(--tint); border-radius: 14px; padding: 4px }
+.phone-lab button {
+  padding: 4px 2px;
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.phone-lab .ml-controls button[aria-pressed=true] {
+  background: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 1px 4px #05295a20;
+}
+.phone-lab .ml-results { display: grid; grid-template-columns: minmax(0,1fr) }
+.phone-lab .ml-results .ml-box { margin-bottom: 12px }
+.phone-lab .ml-hint { font-size: 14px; border-radius: 12px; background: var(--tint); padding: 11px 13px; margin-top: 12px }
+.phone-lab .ml-box + .ml-hint { margin-top: 0 }
+.phone-lab .ml-cells { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 4px; margin-top: 12px }
+.phone-lab .ml-cells span { height: 16px; border-radius: 4px; background: var(--line) }
+.phone-lab .ml-on, .phone-lab .ml-cells .ml-on { background: var(--blue) }
+.phone-lab .ml-ready { background: #87afd3 }
+.phone-lab .ml-wait { background: #e7a141 }
+.phone-lab .ml-track { display: flex; position: relative; height: 11px; margin-top: 6px; border-radius: 4px; background: var(--tint) }
+.phone-lab .ml-track span:first-child { border-radius: 4px 0 0 4px }
+.phone-lab .ml-track span:last-of-type { border-radius: 0 4px 4px 0 }
+.phone-lab .ml-track i { position: absolute; inset-block: -3px; width: 2px; background: var(--ink) }
+.phone-lab .ml-track + .ml-pair,.phone-lab .ml-caption + .ml-pair { margin-top: 12px }
+.phone-lab .ml-matrix { border-collapse: collapse; font-size: 13px; width: 100%; color: var(--ink); text-align: right; margin: 0 }
+.phone-lab .ml-matrix th, .phone-lab .ml-matrix td { padding: 5px 0; text-align: right; font-weight: 450; white-space: nowrap }
+.phone-lab .ml-matrix th:first-child { text-align: left }
+.phone-lab .ml-matrix th i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px }
+.phone-lab .ml-matrix tr:last-child>* { font-weight: 650; border-top: 1px solid var(--line) }
+.phone-lab .ml-presets button { background: var(--tint); color: var(--blue); font-size: 13px }
+.phone-lab input[type=range] { display: block; width: 100%; margin: 0; height: 44px; accent-color: var(--blue); cursor: pointer }
