@@ -1,0 +1,25 @@
+# Local copies of earlier editions and exported distributions
+/历史版本/
+/TurnLab_v2/
+/TurnLab_v2_*.html
+/%*.html
+*.zip
+
+# Machine-specific settings, outputs and private credentials
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+*.egg-info/
+*.log
+runs/
+models/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
