@@ -23,3 +23,6 @@ models/
 !.env.example
 *.pem
 *.key
+
+# Local GitHub Pages preview
+/_site/

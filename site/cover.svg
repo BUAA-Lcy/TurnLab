@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 444" fill="none">
+  <title>TurnLab · Agent for Infra</title>
+  <desc>推理芯片、缓存页与延迟曲线分层示意图</desc>
+  <defs>
+    <linearGradient id="ceramic" x2=".85" y2="1">
+      <stop stop-color="#739aff"/><stop offset=".5" stop-color="#3263e8"/><stop offset="1" stop-color="#123aa1"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y2="1">
+      <stop stop-color="#e0efff"/><stop offset=".55" stop-color="#f8fbff"/><stop offset="1" stop-color="#bdd8ff"/>
+    </linearGradient>
+    <linearGradient id="band">
+      <stop stop-color="#558bff"/><stop offset=".5" stop-color="#275def"/>
+      <stop offset=".5" stop-color="#1641bd"/><stop offset="1" stop-color="#103398"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#387aff" stop-opacity=".58"/><stop offset="1" stop-color="#387aff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="mesh" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 48 24M48 0 0 24" stroke="#749dec" stroke-width=".75"/>
+    </pattern>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#b9cfff"/>
+    </pattern>
+    <radialGradient id="halo">
+      <stop stop-color="#d3e4ff"/><stop offset="1" stop-color="#e9f2ff" stop-opacity="0"/>
+    </radialGradient>
+    <path id="plate" d="M-192 0 0-96 192 0 0 96Z"/>
+    <path id="lead" d="M0 0v11l-14 7" stroke="#2552b3" stroke-width="3.5"/>
+    <g id="pins">
+      <use href="#lead"/><use href="#lead" x="10" y="5"/><use href="#lead" x="20" y="10"/>
+      <use href="#lead" x="30" y="15"/><use href="#lead" x="40" y="20"/><use href="#lead" x="50" y="25"/>
+    </g>
+    <g id="edge">
+      <use href="#pins" x="-174" y="9"/><use href="#pins" x="-114" y="39"/><use href="#pins" x="-54" y="69"/>
+    </g>
+    <g id="page">
+      <path d="M0 0 39 19.5 0 39-39 19.5Z" fill="#fff" stroke="#4777ea"/>
+      <path d="M-39 19.5 0 39 39 19.5v4L0 43-39 23.5Z" fill="#749efa"/>
+    </g>
+    <g id="row">
+      <use href="#page"/><use href="#page" x="45" y="22.5"/>
+      <use href="#page" x="90" y="45"/><use href="#page" x="135" y="67.5"/>
+    </g>
+    <g id="pads">
+      <use href="#row" y="-87"/><use href="#row" x="-45" y="-64.5"/>
+      <use href="#row" x="-90" y="-42"/><use href="#row" x="-135" y="-19.5"/>
+    </g>
+    <g id="trace">
+      <path d="m-195 0-43 21.5v31l-40 20m95-66-44 22v30l-30 15m90-59-48 24v26l-15 7.5" stroke="#83a9f4"/>
+      <g fill="#fff" stroke="#6397ff" stroke-width="1.5">
+        <circle cx="-278" cy="72.5" r="3"/><circle cx="-257" cy="73.5" r="3"/><circle cx="-230" cy="72" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="#f5f8ff" d="M0 0h1200v444H0z"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#0e244e">
+    <g transform="translate(66 78)">
+      <path d="m0 19 18 9 18-9v5l-18 9-18-9z" fill="#0e39ac"/>
+      <path d="m0 11 18 9 18-9v5l-18 9-18-9z" fill="#528bff"/>
+      <path d="M0 8 18-1l18 9-18 9Z" fill="#144be0"/>
+      <path d="M12 8h12m-6 0v5" stroke="#fff" stroke-width="2"/>
+      <text x="48" y="27" font-size="33" font-weight="bold">TurnLab</text>
+    </g>
+    <text x="62" y="218" font-weight="bold" font-size="69" textLength="485" lengthAdjust="spacingAndGlyphs" letter-spacing="-2">Agent <tspan font-style="italic" fill="#2359df">for</tspan> Infra</text>
+    <text x="66" y="283" font-family="'Songti SC','Noto Serif CJK SC',serif" font-size="33" font-weight="bold">用智能体诊断推理系统</text>
+    <path d="M68 348h48" stroke="#2359df" stroke-width="3"/>
+    <text x="134" y="354" fill="#33548f" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">OBSERVE  /  VERIFY  /  SCHEDULE</text>
+  </g>
+  <g transform="translate(901 0)" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cy="228" rx="292" ry="222" fill="url(#halo)"/>
+    <path fill="url(#dots)" d="M-280 43h140v95h-140zM111 309h166v94H111z"/>
+    <path stroke="#c9dbff" d="m-269 171 269-134 269 134-269 135zM-269 271l269 135 269-135M-269 223l269 135 269-135"/>
+    <g transform="translate(0 291)">
+      <use href="#trace"/><use href="#trace" transform="scale(-1 1)"/>
+      <use href="#plate" fill="#b6ccf8" y="39" opacity=".42"/>
+      <use href="#edge" y="16"/><use href="#edge" y="16" transform="scale(-1 1)"/>
+      <path d="m-192 0 192 96L192 0v19L0 115-192 19Z" fill="url(#band)" stroke="#1847c5"/>
+      <use href="#plate" fill="url(#ceramic)" stroke="#1643c4"/>
+      <use href="#plate" transform="scale(.91)" stroke="#a4c7ff"/>
+      <use href="#plate" transform="scale(.82)" fill="url(#mesh)" stroke="#99bfff"/>
+      <path d="m-122 0 122 61L122 0v8L0 69-122 8Z" fill="#132d82"/>
+      <use href="#plate" transform="scale(.64)" fill="#2661eb" stroke="#c9e0ff" stroke-width="2"/>
+      <path d="m-101 0 101 50 101-50M-76 0 0 38 76 0" stroke="#88b3ff"/>
+    </g>
+    <path d="M-192 130v161M192 130v161M0 205v182M-149 204v108m298-108v108" stroke="#386eee" stroke-dasharray="3 6"/>
+    <g transform="translate(0 213)">
+      <path d="m-192 0 192 96L192 0v10L0 106-192 10Z" fill="#8cb1ff" stroke="#2056d7"/>
+      <use href="#plate" fill="url(#glass)" stroke="#3569e0" stroke-width="1.5"/>
+      <use href="#pads"/>
+      <path d="m45 3 39 19.5L45 42 6 22.5Z" fill="#2968ff"/>
+      <path d="m0 25.5 39 19.5L0 64.5-39 45Z" fill="#84afff"/>
+    </g>
+    <g transform="translate(0 130)">
+      <path d="m-192 0 192 96L192 0v8L0 104-192 8Z" fill="#b1cdff" stroke="#2f61cd"/>
+      <use href="#plate" fill="url(#glass)" fill-opacity=".95" stroke="#4279e9" stroke-width="1.5"/>
+      <use href="#plate" fill="url(#mesh)" opacity=".54"/>
+      <path d="m-150 6 146 73L147 3" stroke="#88acfb" stroke-width="1.5"/>
+      <path d="M-138 8-109 8-91-8-75 0-46-28-27-22-12-16 9-41 29-30 52-74 72-55 92-52 116-40V20L0 78-137 10Z" fill="url(#area)"/>
+      <path d="M-138 8-109 8-91-8-75 0-46-28-27-22-12-16 9-41 29-30 52-74 72-55 92-52 116-40" stroke="#1553e2" stroke-width="4"/>
+      <path d="M52-74V46" stroke="#f88834" stroke-dasharray="3 4" stroke-width="1.6"/>
+      <circle cx="52" cy="-74" r="14" fill="#ff8331" fill-opacity=".16"/>
+      <circle cx="52" cy="-74" r="7" fill="#ff7924" stroke="white" stroke-width="2.5"/>
+      <circle cx="-138" cy="8" r="4" fill="#215df8"/>
+    </g>
+    <g stroke="#6786bf">
+      <path d="M60 56h76l18-18h91M-138 220h-66l-19-19h-55M127 305h74l22-22h56"/>
+      <circle cx="-138" cy="220" r="3.5" fill="#2862ec" stroke="white"/>
+      <circle cx="127" cy="305" r="3.5" fill="white"/>
+    </g>
+    <g fill="#385a97" font-family="'SFMono-Regular',Consolas,monospace" font-size="13" letter-spacing="1">
+      <text x="156" y="30">LATENCY</text><text x="-277" y="193">KV CACHE</text><text x="239" y="275">GPU</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="TurnLab 是一套 Agent for Infra 在线实验教材。从一次推理服务变慢出发，学习智能体的观测、证据核查、并发工具调用与 KV 缓存调度。">
+  <title>TurnLab · Agent for Infra｜智能体与推理系统</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23265ce8' d='m2 21 15 8 15-8v4l-15 8-15-8zM2 14l15 8 15-8v4l-15 8-15-8zM2 10 17 2l15 8-15 8Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="./"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m2 21 15 8 15-8v4l-15 8-15-8z" fill="#0d3da7"/><path d="m2 14 15 8 15-8v4l-15 8-15-8z" fill="#2582ff"/><path d="M2 10 17 2l15 8-15 8Z" fill="#134bd4"/><path d="M12 10h10m-5 0v4" stroke="white" stroke-width="2"/></svg>TurnLab</a>
+      <a href="#path">学习路径</a>
+      <a href="#lab">诊断实验</a>
+      <a href="#library">学习资料</a>
+      <a class="repo" href="https://github.com/BUAA-Lcy/TurnLab">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="headline">
+          <p class="eyebrow">交互式实验教材</p>
+          <h1>Agent <em>for</em> Infra</h1>
+          <h2>用智能体诊断推理系统</h2>
+          <p class="lead">平均响应时间增加了 84 毫秒。智能体该先查哪一段？<br>从读懂一条记录开始，学习核查证据、处理过期回执，<br>再研究缓存调度怎样影响任务的完成时间。</p>
+          <div class="actions">
+            <a class="desktop" href="./desktop/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>电脑学习版</a>
+            <a class="mobile" href="./mobile/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="2.5"/><path d="M11 19.5h2"/></svg>手机学习版</a>
+          </div>
+        </div>
+        <div class="diagram"><img src="./cover.svg" alt="推理芯片、键值缓存页和服务延迟曲线的分层示意图" width="1200" height="444"></div>
+      </div>
+    </div>
+    <section class="wrap path" id="path">
+      <div class="section-head">
+        <h2>学习路径</h2>
+        <a class="more" data-reader href="./desktop/#prep">课前自测 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="tracks">
+        <a data-reader href="./desktop/#c03s1">
+          <div class="track-head">
+            <svg class="drawing" viewBox="0 0 56 42" aria-hidden="true">
+              <path d="M4 5v32h48M4 13h48M4 25h48" opacity=".28"/>
+              <path d="M4 29h10l7-12 8 8L39 6l6 9h7v22H4" fill="currentColor" opacity=".09" stroke="none"/>
+              <path d="M4 29h10l7-12 8 8L39 6l6 9h7"/><circle cx="39" cy="6" r="3.5" fill="#fff"/>
+            </svg>
+            <span>01　观测与诊断</span>
+          </div>
+          <h3>服务为什么变慢了？</h3>
+          <p>比较排队、预填充与工具调用的耗时，用第二项指标核查初步判断。</p>
+          <span class="link">第 03 课 · 读例题 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a data-reader href="./desktop/#receipts">
+          <div class="track-head">
+            <svg class="drawing" viewBox="0 0 56 42" aria-hidden="true">
+              <path d="M8 21h8c8 0 6-13 14-13h16M16 21c8 0 6 13 14 13h16"/>
+              <circle cx="8" cy="21" r="5" fill="white"/><circle cx="45" cy="8" r="6" fill="white"/>
+              <path d="m42 8 2 2 4-4"/><path d="M33 34h9" stroke-dasharray="2 3" stroke="white"/>
+              <circle cx="45" cy="34" r="6" fill="white"/><path d="m43 32 4 4m0-4-4 4"/>
+            </svg>
+            <span>02　并发与验证</span>
+          </div>
+          <h3>迟到的回执还能用吗？</h3>
+          <p>回放两次查询的先后次序，检查旧版本的证据能否改变新结论。</p>
+          <span class="link">第 04 课 · 看回放 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a data-reader href="./desktop/#dispatch-101-59">
+          <div class="track-head">
+            <svg class="drawing" viewBox="0 0 56 42" aria-hidden="true">
+              <path d="m3 14 24-12 25 12-25 12z" fill="currentColor" fill-opacity=".09"/>
+              <path d="m3 21 24 12 25-12M3 28l24 12 25-12M15 8l24 12m1-12L15 20"/>
+            </svg>
+            <span>03　缓存与调度</span>
+          </div>
+          <h3>少算了为何更晚完成？</h3>
+          <p>对照同一任务的两条仿真记录，分别计算节省的服务时间和新增的排队时间。</p>
+          <span class="link">第 18 课 · 做推演 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <section class="wrap experiment" id="lab" aria-labelledby="question">
+      <div>
+        <p class="eyebrow">诊断实验　·　窗口 A31</p>
+        <h2 id="question">多出的 84 ms，先查哪一段？</h2>
+        <p>假设请求依次经历下列三个环节。对比两个窗口，选择平均耗时增量最大的环节。</p>
+        <div class="choices" role="group" aria-labelledby="question">
+          <button type="button" aria-pressed="false">排队</button>
+          <button type="button" aria-pressed="false">预填充</button>
+          <button type="button" aria-pressed="false">工具调用</button>
+        </div>
+        <p id="result" aria-live="polite">提示　分别用观测值减去基准值，单位为毫秒。</p>
+        <a class="more" data-reader href="./desktop/#c03s1">阅读分析与核查步骤 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure>
+        <figcaption>各环节平均耗时 <span>单位　ms</span></figcaption>
+        <div class="legend"><span>排队</span><span>预填充</span><span>工具调用</span></div>
+        <div class="row"><span>基准</span><div class="bar"><i style="flex:10"></i><i style="flex:40"></i><i style="flex:30"></i></div><b>80</b></div>
+        <div class="row"><span>观测</span><div class="bar"><i style="flex:85"></i><i style="flex:47"></i><i style="flex:32"></i></div><b>164</b></div>
+        <table>
+          <thead><tr><th>窗口</th><th>排队</th><th>预填充</th><th>工具调用</th></tr></thead>
+          <tbody><tr><th>基准</th><td>10</td><td>40</td><td>30</td></tr>
+          <tr><th>观测</th><td>85</td><td>47</td><td>32</td></tr></tbody>
+        </table>
+        <small>第 03 课例 1  ·  教学示例数据</small>
+      </figure>
+    </section>
+    <section class="wrap library" id="library">
+      <div class="section-head">
+        <h2>学习资料</h2>
+        <a class="more" href="https://github.com/BUAA-Lcy/TurnLab/archive/refs/heads/main.zip">下载完整工程 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="resources">
+        <div><h3>教材与练习</h3>
+          <a href="./book/">原理篇 <span>27 章</span></a>
+          <a data-reader href="./desktop/#c00">实验篇 <span>19 课</span></a>
+          <a data-reader href="./desktop/#talk">模拟面试 <span>口述自测</span></a>
+        </div>
+        <div><h3>实验工程</h3>
+          <a href="https://github.com/BUAA-Lcy/TurnLab/blob/main/TurnLab_v3/docs/联读指南.md">两册联读指南 ↗</a>
+          <a href="https://github.com/BUAA-Lcy/TurnLab/tree/main/TurnLab_v3/turnlab">Python 源码 ↗</a>
+          <a href="https://github.com/BUAA-Lcy/TurnLab/blob/main/TurnLab_v3/docs/gpu.md">GPU 实验手册 ↗</a>
+        </div>
+        <div><h3>打印学案 · PDF</h3>
+          <div class="sheets">
+            <a href="./worksheets/TurnLab_课前自测学案.pdf">课前自测</a>
+            <a href="./worksheets/TurnLab_矩阵乘法学案.pdf">矩阵乘法</a>
+            <a href="./worksheets/TurnLab_旋转位置学案.pdf">旋转位置</a>
+            <a href="./worksheets/TurnLab_综合实验学案.pdf">综合实验</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>TurnLab　·　Agent for Infra</span><span>学习进度和笔记保存在当前浏览器中。</span></div></footer>
+  <script>
+    const compact = window.matchMedia('(max-width: 760px)');
+    function chooseReader() {
+      const reader = compact.matches ? 'mobile' : 'desktop';
+      document.querySelectorAll('[data-reader]').forEach(link => {
+        link.href = './' + reader + '/' + link.hash;
+      });
+    }
+    chooseReader();
+    compact.addEventListener('change', chooseReader);
+
+    const feedback = [
+      '排队增加了 75 ms，占总增量的 89.3%。待处理请求从 2 条增至 19 条，也支持先查排队。队列变长的原因还需另行验证。',
+      '预填充增加了 7 ms。比较各段的增量，哪一段能解释绝大部分新增耗时？',
+      '工具调用增加了 2 ms。再算一算排队和预填充分别增加了多少。'
+    ];
+    const choices = document.querySelectorAll('.choices button');
+    choices.forEach((button, i) => button.addEventListener('click', () => {
+      choices.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelector('#result').textContent = feedback[i];
+    }));
+  </script>
+</body>
+</html>
