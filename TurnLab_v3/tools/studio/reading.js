@@ -45,16 +45,16 @@ function studyReader({lessons, prep, remember}){
     const h=+r('hours').value, box=r('ranges')
     r('week').textContent=h
     box.replaceChildren()
-    for(const [title,a,b] of [['面试重点复习',30,45],['独立掌握当前工程',100,150],['再学完原书其余内容',135,205]]){
+    for(const [title,total] of [['首周诊断',10],['学到调度与归因',90],['含独立项目',120]]){
       const line=node(box,'div')
-      node(line,'span','',title+' · '+a+'–'+b+' h')
-      node(line,'b','',Math.ceil(a/h)+'–'+Math.ceil(b/h)+' 周')
+      node(line,'span','',title+' · '+total+' h')
+      node(line,'b','',Math.ceil(total/h)+' 周')
     }
   }
   r('hours').value=recall('reading.hours',10)
   r('hours').oninput=()=>{budget();remember('reading.hours',+r('hours').value)}
   budget()
-  r('explain').textContent='三行是各自的总量，不能相加。假定已能用 Python 和命令行，能使用一台 NVIDIA 机器。工程 100–150 小时包括原理与手算 18–24、实验复现 20–30、独立编程 20–30、GPU 对照 12–20、独立改策略 20–30、隔天复测与答辩 10–16。覆盖全书另加 35–55。先做一周再按实耗校准。当前尚无完整多卡引擎实训。'
+  r('explain').textContent='三行均从第一周起累计，按整周向上取整。每周 10 小时，前 9 周做诊断、复现和独立编程，后 3 周完成项目与答辩。可在本机完成主线，单卡实验需另备设备。按第一周实际用时校准，安装与设备排队另计。'
   const shelf=r('shelf')
   r('guide').onclick=()=>{
     const manual=r('manual')

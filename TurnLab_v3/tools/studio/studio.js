@@ -1,6 +1,6 @@
 (() => {
   'use strict'
-  const {catalog, prep, questions, replay, cpu, journey} = JSON.parse($('#study').textContent)
+  const {catalog, roadmap, prep, questions, replay, cpu, journey} = JSON.parse($('#study').textContent)
   const lessons = Object.fromEntries(catalog.lessons.map(q=>[q.id,q]))
   const s = key => document.getElementById('s-'+key)
   const put = (k, t) => { s(k).textContent=t }
@@ -8,7 +8,7 @@
   const mark = (box, selected) => all('button',box).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)))
   const notes = recall('v3.notes',{}), talks = recall('v3.talks',{}), picks = recall('v3.picks',{})
   const machines = []
-  let currentStudy = replay, pickedSeed = 108, path = recall('v3.path','first'), mode='home', qid='17'
+  let currentStudy = replay, pickedSeed = 108, path = recall('v3.path','main'), mode='home', qid='17'
   let handle, deadline, left=90
   const trim = ()=>mode==='trim'
   function remember(k,data) {
@@ -380,6 +380,7 @@
     })
     grade()
   }
+  const stageState=Roadmap.clean(roadmap,recall('v3.roadmap',{}))
   const selfCheck=Prestudy.clean(prep,recall('v3.prep',{}))
   const journeyState=Journey.clean(journey,recall('v3.journey',{}))
   let closeJourney=()=>{}
@@ -405,6 +406,7 @@
       for(const q of again)lines.push('再练　'+$('summary span',q).textContent)
       if(row)lines.push('',c.question,'',row.draft||'','',...c.rubric.map((r,i)=>'- ['+(row.scores[i]?'x':' ')+'] '+r),'','追问　'+c.follow,'')
     }
+    lines.push(...Roadmap.report(roadmap,stageState))
     lines.push(...Prestudy.report(prep,selfCheck))
     lines.push(...Journey.report(journey,journeyState))
     reading.exportTo(lines)
@@ -417,12 +419,13 @@
     const hash=location.hash.slice(1)||'home'
     closeJourney();closeJourney=()=>{}
     s('journey').replaceChildren()
+    s('roadmap').replaceChildren()
     Prestudy.backlink(prep,s('prep').dataset.route,hash)
     s('prep').replaceChildren()
     s('prep').dataset.route=Prestudy.matches(prep,hash)?hash:''
     const resolved=reading.route(hash)
-    const name=s('prep').dataset.route?'prep':Journey.accepts(hash)?'journey':resolved.startsWith('talk-')?'talk':resolved
-    const desk=['home','trim','paths','talk','design','reader','reading','journey','prep'].includes(name)
+    const name=Roadmap.matches(hash)?'roadmap':s('prep').dataset.route?'prep':Journey.accepts(hash)?'journey':resolved.startsWith('talk-')?'talk':resolved
+    const desk=['home','trim','paths','talk','design','reader','reading','journey','prep','roadmap'].includes(name)
     const wasDesk=document.body.classList.contains('desk')
     if(D.open)D.close()
     hideNav();resetTimer()
@@ -437,7 +440,8 @@
     }
     mode=name
     activeLink('.s-nav a','#'+(trim()?'home':name))
-    for(const id of ['lab','paths','talk','design','reading','journey','prep'])s(id).hidden=id!==(name==='home'||trim()?'lab':name)
+    for(const id of ['lab','paths','talk','design','reading','journey','prep','roadmap'])s(id).hidden=id!==(name==='home'||trim()?'lab':name)
+    if(name==='roadmap')Roadmap.mount(s('roadmap'),roadmap,stageState,lessons,hash,()=>remember('v3.roadmap',stageState))
     if(name==='prep')Prestudy.mount(s('prep'),prep,selfCheck,hash,()=>remember('v3.prep',selfCheck))
     if(name==='journey')closeJourney=Journey.mount(s('journey'),journey,journeyState,
         ()=>remember('v3.journey',journeyState),hash,{source})
@@ -445,6 +449,7 @@
     if(name==='talk')talkPage(Object.hasOwn(lessons,hash.slice(5))?hash.slice(5):qid)
     if(name==='home'||trim()){
       const n=Object.keys(selfCheck).length
+      put('stage-count',Roadmap.progress(stageState))
       put('prep-count',n?'已答 '+n+' / '+(prep.length*2)+' 问　→':'基础题与变式　→')
       labPage()
     }

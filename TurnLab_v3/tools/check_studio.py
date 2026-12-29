@@ -111,9 +111,9 @@ def verify_reading(page, guide):
     loc('.s-nav a[href="#reading"]').click()
     expect(loc("#r-pick option")).to_have_count(loc("article .r-bridge").count()+2)
     loc("#r-hours").fill("5")
-    expect(loc("#r-ranges")).to_contain_text("20–30 周")
+    expect(loc("#r-ranges b")).to_have_text(["2 周","18 周","24 周"])
     loc("#r-guide").click()
-    expect(loc("#r-manual")).to_contain_text("100–150")
+    expect(loc("#r-manual")).to_contain_text("共 120 小时")
     embedded = loc('#r-manual a[data-source]')
     paths = embedded.evaluate_all("xs=>xs.map(a=>a.dataset.source)")
     assert 'docs/面试自测.md' in paths and 'practice/gemm_starter.py' in paths

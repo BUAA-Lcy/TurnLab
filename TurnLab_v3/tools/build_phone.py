@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from tools.build_guide import convert, md
 from tools.edition import read_lesson, typography, render_guided_lesson, review_navigation
 from tools.catalog import COURSE, load
-from tools import journey_book, prestudy
+from tools import journey_book, prestudy, roadmap
 from tools.phone.figures import figure_script
 from tools.reading import SUPPLEMENTS, sections, validate
 from turnlab.common import read, write_text
@@ -77,7 +77,7 @@ def course_chapter(item, next_id, card, titles):
     chunks = [f'<section class="chapter" id="c{key}"><div class="kicker">实验课 {key}　·　{item["minutes"]} 分钟</div>',
               f'<h1>{escape(lesson.title)}</h1><div class="goals"><strong>学习目标</strong>{escape(item["objective"])}</div>',
               '<div class="desk-tip">本节可在手机上阅读和推演。运行实验命令请使用电脑。</div>',
-              f'<div class="pair">{timer}{mini}<a href="#talk-{key}">本课口试</a><a href="#link-{key}">联读题</a></div>',
+              f'<div class="pair">{timer}{mini}<a href="#talk-{key}">本课口试</a><a href="#link-{key}">联读题</a><a href="#roadmap">12 周主线</a></div>',
               '<details class="pre"><summary>原理篇相关章节与本课目录</summary><div class="tocline">'+refs+''.join(toc)+'</div></details>',
               body]
     for i, exercise in enumerate(questions, 1):
@@ -87,7 +87,7 @@ def course_chapter(item, next_id, card, titles):
                       f'<div class="ans">{convert(answer.strip())}<div class="act"><span>自评</span>'
                       '<button data-rate="again">需要复习</button><button data-rate="ok">已掌握</button></div></div></details>')
         chunks.append(render_guided_lesson(qa,exercise,key,headings))
-    link = f'<a href="#c{next_id}">下一课　→</a>' if next_id else '<a href="#top">回到首页　→</a>'
+    link = f'<a href="#c{next_id}">主线下一课 {next_id}　→</a>' if next_id else '<a href="#project">结课项目　→</a>'
     chunks.append(f'<div class="tail"><button class="done">读完本课</button>{link}</div></section>')
     return ''.join(chunks)
 
@@ -121,13 +121,13 @@ def build():
     preface = re.sub(r'复习时可以由定义与公式索引.*?自评与阅读进度', '可在首页搜索正文或从练习进入题库。自评与阅读进度', preface)
     index = [f'<a href="#{key}">{i:02}　{escape(title)}</a>' for i, (key, title, _) in enumerate(chapters, 1)]
     material = [body for _, _, body in chapters]
-    for i, key in enumerate(ids):
+    for key in ids:
         index.append(f'<a href="#c{key}">实验 {key}　{escape(lessons[key]["title"])}</a>')
-        material.append(course_chapter(lessons[key], ids[i+1] if i+1<len(ids) else None, cards.get(key), titles))
+        material.append(course_chapter(lessons[key], roadmap.next_lesson(catalog, key), cards.get(key), titles))
     content = ''.join(material)
     sources = {p.relative_to(ROOT).as_posix():p.read_text(encoding='utf-8')
                for pattern in ('turnlab/*.py','practice/*.py','infra/*.sh','infra/*.cu','tests/test*.py','start.py',
-                               'Makefile','Dockerfile','.github/workflows/check.yml','docs/recovery.md')
+                               'Makefile','Dockerfile','.github/workflows/check.yml','docs/recovery.md','examples/diagnose.json')
                for p in sorted(ROOT.glob(pattern)) if p.stat().st_size}
     if any(row['source'] not in sources for row in rows):
         raise ValueError('a linked source was not embedded')
@@ -138,14 +138,14 @@ def build():
         raise ValueError('expected retention example from seed 101')
     journey = journey_book.material(convert, titles)
     prep = prestudy.material(titles)
-    data = dict(journey=journey, prep=prep, lessons=catalog['lessons'], paths=catalog['paths'], cards=cards, quick=quick,
+    data = dict(roadmap=roadmap.material(catalog, convert, phone=True), journey=journey, prep=prep, lessons=catalog['lessons'], paths=catalog['paths'], cards=cards, quick=quick,
                 figures=fig_titles, task=task)
     scripts = [prestudy.asset('reader.js'),review_navigation(), figure_script(book), asset('labs.js'),
-               journey_book.scripts(),
+               journey_book.scripts(), roadmap.asset('roadmap.js'),
                ";(()=>{\n'use strict'\n" + asset('icons.js') + '\n' + asset('app.js') + '\n})()']
     if any('</script' in script.lower() for script in scripts):
         raise ValueError('unsafe script boundary')
-    parts = dict(css=asset('style.css')+'\n'+asset('figures.css')+'\n'+asset('labs.css')+typography()+journey_book.asset('style.css')+prestudy.asset('style.css'),
+    parts = dict(css=asset('style.css')+'\n'+asset('figures.css')+'\n'+asset('labs.css')+typography()+journey_book.asset('style.css')+prestudy.asset('style.css')+roadmap.asset('roadmap.css'),
                  studytext=prestudy.static(prep)+journey_book.static_study(journey), toc=''.join(index), content=content,
                  cover=asset('cover.svg'), preface=preface, data=payload(data), sources=payload(sources),
                  scripts='\n'.join(scripts))

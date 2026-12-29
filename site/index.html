@@ -27,13 +27,13 @@
     <div class="hero">
       <div class="wrap intro">
         <div class="headline">
-          <p class="eyebrow">交互式实验教材</p>
+          <p class="eyebrow">12 周学习计划　·　每周 10 小时</p>
           <h1>Agent <em>for</em> Infra</h1>
           <h2>用智能体诊断推理系统</h2>
-          <p class="lead">平均响应时间增加了 84 毫秒。智能体该先查哪一段？<br>从读懂一条记录开始，学习核查证据、处理过期回执，<br>再研究缓存调度怎样影响任务的完成时间。</p>
+          <p class="lead">两个服务的首段文字都变慢了。只有一次补测机会，<br>你会查什么？从一次对照测量开始，学懂注意力、<br>分页与调度，最后独立评测一个诊断智能体。</p>
           <div class="actions">
-            <a class="desktop" href="./desktop/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>电脑学习版</a>
-            <a class="mobile" href="./mobile/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="2.5"/><path d="M11 19.5h2"/></svg>手机学习版</a>
+            <a class="desktop" href="./desktop/#roadmap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>电脑学习版</a>
+            <a class="mobile" href="./mobile/#roadmap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="1.5" width="13" height="21" rx="2.5"/><path d="M11 19.5h2"/></svg>手机学习版</a>
           </div>
         </div>
         <div class="diagram"><img src="./cover.svg" alt="推理芯片、键值缓存页和服务延迟曲线的分层示意图" width="1200" height="444"></div>
@@ -41,11 +41,11 @@
     </div>
     <section class="wrap path" id="path">
       <div class="section-head">
-        <h2>学习路径</h2>
-        <a class="more" data-reader href="./desktop/#prep">课前自测 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h2>主线实验</h2>
+        <a class="more" data-reader href="./desktop/#roadmap">查看六阶段计划 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="tracks">
-        <a data-reader href="./desktop/#c03s1">
+        <a data-reader href="./desktop/#diagnose">
           <div class="track-head">
             <svg class="drawing" viewBox="0 0 56 42" aria-hidden="true">
               <path d="M4 5v32h48M4 13h48M4 25h48" opacity=".28"/>
@@ -54,9 +54,9 @@
             </svg>
             <span>01　观测与诊断</span>
           </div>
-          <h3>服务为什么变慢了？</h3>
-          <p>比较排队、预填充与工具调用的耗时，用第二项指标核查初步判断。</p>
-          <span class="link">第 03 课 · 读例题 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <h3>下一次测量该改什么？</h3>
+          <p>回放 432 条本机请求，在执行槽减少和固定等待增加之间寻找区分证据。</p>
+          <span class="link">第 1 周 · 做诊断 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
         <a data-reader href="./desktop/#receipts">
           <div class="track-head">
@@ -70,7 +70,7 @@
           </div>
           <h3>迟到的回执还能用吗？</h3>
           <p>回放两次查询的先后次序，检查旧版本的证据能否改变新结论。</p>
-          <span class="link">第 04 课 · 看回放 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="link">第 6–7 周 · 看回放 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
         <a data-reader href="./desktop/#dispatch-101-59">
           <div class="track-head">
@@ -82,7 +82,7 @@
           </div>
           <h3>少算了为何更晚完成？</h3>
           <p>对照同一任务的两条仿真记录，分别计算节省的服务时间和新增的排队时间。</p>
-          <span class="link">第 18 课 · 做推演 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="link">第 8–9 周 · 做推演 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </div>
     </section>
@@ -121,6 +121,8 @@
         <div><h3>教材与练习</h3>
           <a href="./book/">原理篇 <span>27 章</span></a>
           <a data-reader href="./desktop/#c00">实验篇 <span>19 课</span></a>
+          <a data-reader href="./desktop/#project">结课项目 <span>同预算盲测</span></a>
+          <a data-reader href="./desktop/#extensions">进阶实验 <span>四选一</span></a>
           <a data-reader href="./desktop/#talk">模拟面试 <span>口述自测</span></a>
         </div>
         <div><h3>实验工程</h3>

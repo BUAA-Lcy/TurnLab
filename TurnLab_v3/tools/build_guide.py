@@ -13,7 +13,7 @@ from turnlab.common import read, write_text
 from turnlab.report import render
 
 from tools.catalog import load
-from tools import journey_book, prestudy
+from tools import journey_book, prestudy, roadmap
 from tools.edition import read_lesson, typography, render_guided_lesson, review_navigation
 from tools.reading import load_reading, links
 STUDIO = ROOT / 'tools/studio'
@@ -52,7 +52,7 @@ def build():
     catalog = load()
     reading = load_reading(catalog)
     lessons = catalog["lessons"]
-    for i, lesson in enumerate(lessons):
+    for lesson in lessons:
         z, name = lesson["id"], html.escape(lesson["title"])
         key='c'+z
         lesson_text = read_lesson(z)
@@ -82,9 +82,10 @@ def build():
             n+=1
             exercise=f'<details class="exercise" id="q{n}" data-qid="cq{z}-{j+1}"><summary><b>{z}·{j+1:02}</b><span>{md.renderInline(q)}</span></summary><div class="answer">{convert(a.strip())}<div class="tools">自评<button data-action="again">需要再练</button><button data-action="ok">已掌握</button></div></div></details>'
             body+=render_guided_lesson(exercise,item,z,headings)
-        link=f'<a href="#c{lessons[i+1]["id"]}">下一课　→</a>' if i+1<len(lessons) else '<a href="#home">回到实训首页　↑</a>'
+        next_id = roadmap.next_lesson(catalog, z)
+        link = f'<a href="#c{next_id}">主线下一课 {next_id}　→</a>' if next_id else '<a href="#project">结课项目　→</a>'
         needs = ' · '.join(f'<a href="#c{v}">{v}</a>' for v in lesson["needs"]) or "无"
-        goal = f'<div class="outcome"><b>学习目标</b>　{html.escape(lesson["objective"])}<br>先修课程　{needs}　　 <a href="#talk-{z}">本课口试 ↗</a></div>'
+        goal = f'<div class="outcome"><b>学习目标</b>　{html.escape(lesson["objective"])}<br>先修课程　{needs}　　 <a href="#talk-{z}">本课口试 ↗</a>　<a href="#roadmap">12 周主线</a></div>'
         if z in reading["rows"]:
             row = reading["rows"][z]
             goal += (f'<details class="r-bridge"><summary>原理篇相关章节与思考题</summary><div>'
@@ -92,12 +93,12 @@ def build():
                      + f'<a href="#join-{z}">联读练习与参考解答 →</a></div></details>')
         sections+=f'<article id="{key}"><div class="kicker">第 {z} 课　 /　{unit}　 /　{len(qs)} 题</div><h1>{html.escape(lesson_text.title)}</h1>'+goal+body+f'<div class="foot"><button class="finish"></button>{link}</div></article>'
     files={}
-    for pattern in ['start.py','tools/catalog.py','course/catalog.json','course/reading.json','turnlab/*.py','practice/*.py','tests/test*.py','infra/*.sh','infra/*.cu','Dockerfile','Makefile','.github/workflows/check.yml','docs/*.md','README.md']:
+    for pattern in ['start.py','tools/catalog.py','tools/roadmap.py','examples/diagnose.json','course/catalog.json','course/reading.json','turnlab/*.py','practice/*.py','tests/test*.py','infra/*.sh','infra/*.cu','Dockerfile','Makefile','.github/workflows/check.yml','docs/*.md','README.md']:
         for p in sorted(ROOT.glob(pattern)):
             if p.stat().st_size and p.is_file():
                 files[p.relative_to(ROOT).as_posix()]=p.read_text(encoding="utf-8")
     script='<script type="application/json" id="files">'+json.dumps(files,ensure_ascii=False).replace('<','\\u003c')+'</script>'
-    study = dict(prep=prestudy.material(reading["titles"]), journey=journey_book.material(convert, reading["titles"]), catalog=catalog, questions=n, legacy=read(ROOT/'course/legacy_ratings.json'), replay=read(ROOT/'examples/retention.json'),
+    study = dict(roadmap=roadmap.material(catalog, convert), prep=prestudy.material(reading["titles"]), journey=journey_book.material(convert, reading["titles"]), catalog=catalog, questions=n, legacy=read(ROOT/'course/legacy_ratings.json'), replay=read(ROOT/'examples/retention.json'),
                  cpu=[read(ROOT / 'examples/boundary' / k / 'summary.json') for k in ('asc','desc')])
     payload = json.dumps(study, ensure_ascii=False, allow_nan=False, separators=(',', ':')).replace('<',r'\u003c')
     style = (STUDIO/'style.css').read_text(encoding="utf-8")
@@ -105,18 +106,19 @@ def build():
     sources = {row["source"] for row in reading["rows"].values()}
     if not sources <= files.keys():
         raise ValueError(f"missing embedded source files {sources-files.keys()}")
-    style += (STUDIO/'reading.css').read_text(encoding='utf-8') + typography() + journey_book.asset("style.css") + prestudy.asset("style.css")
+    style += (STUDIO/'reading.css').read_text(encoding='utf-8') + typography() + journey_book.asset("style.css") + prestudy.asset("style.css") + roadmap.asset("roadmap.css")
     shell = shell.replace('<!--reading-->',(STUDIO/'reading.html').read_text(encoding='utf-8'))
     shell = shell.replace('<!--manual-->',reading_manual(files))
     shell += (STUDIO/'reader-frame.html').read_text(encoding='utf-8')
     companion = json.dumps(reading, ensure_ascii=False, allow_nan=False).replace('<',r'\u003c')
     script += f'<script type="application/json" id="companion">{companion}</script>'
-    design = convert((ROOT/'docs/architecture.md').read_text(encoding="utf-8"))
+    design = convert((ROOT/'docs/architecture.md').read_text(encoding="utf-8").replace(
+        '](权重与逐词元生成实验.md)', '](#weights)'))
     shell = shell.replace('<!--design-->', design)
     script += f'<script type="application/json" id="study">{payload}</script>'
     reader = prestudy.asset('reader.js') + '\n;' + (ROOT/'tools/reader.js').read_text(encoding='utf-8') + review_navigation()
     reader += '\n;'+(STUDIO/'reading.js').read_text(encoding='utf-8')
-    reader += '\n;' + journey_book.scripts()
+    reader += '\n;' + journey_book.scripts() + '\n;' + roadmap.asset('roadmap.js')
     reader += '\n;'+(STUDIO/'studio.js').read_text(encoding="utf-8")
     doc = render(read(ROOT/'examples/reference/results.json'), sections, nav, script, reader,
                  home=shell, extra_css=style)

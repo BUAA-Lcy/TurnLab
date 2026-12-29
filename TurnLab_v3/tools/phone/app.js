@@ -21,11 +21,12 @@ data.lessons.forEach((item,i)=>{
   }
 })
 const KEY='turnlab.phone.v1'
-const defaults=()=>({prep:{},journey:Journey.clean(data.journey),theme:'auto',size:18,done:{},marks:{},notes:{},scores:{},pos:{},last:'',pick:1})
+const defaults=()=>({roadmap:Roadmap.clean(data.roadmap),prep:{},journey:Journey.clean(data.journey),theme:'auto',size:18,done:{},marks:{},notes:{},scores:{},pos:{},last:'',pick:1})
 const validPlace=id=>!!by(id)?.closest('.chapter')&&/^(ch\d+(-\d+)?|c\d+(s\d+)?|cq\d+-\d+|q\d+|lab-[\w-]+)$/.test(id)
 function clean(obj){
   if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('文件格式有误')
   const clean=defaults()
+  clean.roadmap=Roadmap.clean(data.roadmap,obj.roadmap)
   clean.prep=Prestudy.clean(data.prep,obj.prep)
   clean.journey=Journey.clean(data.journey,obj.journey)
   if(['light','warm','dark','auto'].includes(obj.theme))clean.theme=obj.theme
@@ -123,6 +124,10 @@ function home(){
   const shortcuts=[['book','book','原理篇','azure'],['course','labs','实验篇','green'],['figs','play','动态图','orange'],['talk','mic','模拟面试','purple']]
   const again=scoreCount('again')
   feed.innerHTML=hero+`<div class="shortcuts">${shortcuts.map(([k,i,t,color])=>link(k,tile(i,color)+t,'')).join('')}</div>`+
+    list(row('roadmap','12 周主线',Roadmap.progress(state.roadmap),tile('clock','azure'))+
+      row('diagnose','首周实验 · 两个服务都慢了，先查什么？','对照测量 · 现场推演',tile('labs','green'))+
+      row('project','结课项目 · 诊断智能体','复算记录，比较同预算下的决策',tile('grid','purple'))+
+      row('extensions','进阶选修','KV 量化 · 投机解码 · RL 采样 · AI 提案',tile('book','orange')))+
     list(row('prep','课前自测',Prestudy.brief(data.prep,state.prep),tile('pencil','azure')))+
     line('计算基础')+list(row('axes-read','从点积到分组查询','矩阵演算 · 程序辨误 · 分块注意力',tile('grid','green'))+
       row('warp-read','从矩阵转置到合并访存','并行计算 · 逐束演算 · 上机实验',tile('grid','azure'))+
@@ -140,7 +145,7 @@ function home(){
     (again?line('错题回顾')+list(row('drill-again','还有 '+again+' 道待复习','按作答记录复习',tile('undo','orange'))):'')+
     line('演示实验',link('figs','看全部图解 '+icon('next'),'more'))+miniList()+
     list(row('dispatch','逐次派发实验','排队时间 · 单次裁尾 · 全批统计',tile('clock','azure')))+
-    line('按目标学习')+list(data.paths.slice(0,-1).map(p=>row('path-'+p.id,esc(p.name),p.order.length+' 课 · '+p.minutes+' 分钟')).join(''))
+    line('按目标学习')+list(data.paths.filter(p=>!['main','all'].includes(p.id)).map(p=>row('path-'+p.id,esc(p.name),p.order.length+' 课 · '+p.minutes+' 分钟')).join(''))
   quick($('#quick'),data.quick[state.pick],true)
 }
 function quick(root,item,onHome){
@@ -174,7 +179,7 @@ function shelf(kind){
   const tabs=[['book','原理篇'],['course','实验篇'],['figs','图解'],['paths','路线']]
   feed.innerHTML='<div class="tabs">'+tabs.map(([id,t])=>link(id,t,'tab'+(kind===id?' on':''))).join('')+'</div>'
   if(kind==='paths'){
-    feed.innerHTML+=list(data.paths.map(p=>row('path-'+p.id,esc(p.name),p.order.length+' 课 · '+esc(p.intro))).join(''))
+    feed.innerHTML+=list(data.paths.map(p=>row(p.id==='main'?'roadmap':'path-'+p.id,esc(p.name),p.order.length+' 课 · '+esc(p.intro))).join(''))
     return
   }
   if(kind==='figs'){
@@ -388,6 +393,7 @@ function openFile(name){
 function exportState(asText){
   const lines=['# TurnLab 自学教材','',...Object.entries(state.notes).map(([id,n])=>'## '+at(id)+'\n\n'+n+'\n'),
     '## 收藏',...Object.keys(state.marks).map(id=>'- '+at(id)),'','## 需要再练',...matching('again').map(x=>'- '+caption(x.c)+' · '+x.q)]
+  lines.push(...Roadmap.report(data.roadmap,state.roadmap))
   lines.push(...Prestudy.report(data.prep,state.prep))
   lines.push(...Journey.report(data.journey,state.journey))
   const value=asText?lines.join('\n'):JSON.stringify({format:'turnlab/phone/1',state},null,2)
@@ -413,6 +419,9 @@ by('import').onchange=async e=>{
     openBox('导入学习备份',`<p>包含 ${amount(incoming.notes)} 条课文笔记、${amount(incoming.journey.notes)+amount(incoming.journey.dispatch)+records} 条实验记录、${amount(incoming.marks)} 个收藏和 ${amount(incoming.scores)} 条做题记录，另有 ${amount(incoming.prep)} 问课前自测。导入时保留本机独有的内容，同一位置以备份为准。备份中有阶段测验记录时，将替换本机这份测验的作答。</p><div class="actions">${btn('close','取消')}<button class="btn primary" id="confirm-import">合并记录</button></div>`)
     by('confirm-import').onclick=()=>{
       for(const k of ['marks','done','pos','scores','notes','prep'])incoming[k]={...state[k],...incoming[k]}
+      if(!pack.state.roadmap)incoming.roadmap.mode=state.roadmap.mode
+      for(const mode of ['local','gpu'])
+        incoming.roadmap[mode]={...state.roadmap[mode],...incoming.roadmap[mode]}
       if(!pack.state.journey)incoming.journey=state.journey
       else{
         incoming.journey.notes={...state.journey.notes,...incoming.journey.notes}
@@ -565,7 +574,10 @@ function display(unit,restore=false,fromReview=false){
     openChapter(el,resume,fromReview)
   }else{
     let tab='home',sub=''
-    if(Prestudy.matches(data.prep,route)){
+    if(Roadmap.matches(route)){
+      sub=Roadmap.titles[route]
+      Roadmap.mount(feed,data.roadmap,state.roadmap,info,route,save,true)
+    }else if(Prestudy.matches(data.prep,route)){
       sub='课前自测';tab='practice'
       Prestudy.mount(feed,data.prep,state.prep,route,save,true)
     }else if(Journey.accepts(route)){

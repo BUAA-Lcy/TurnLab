@@ -10,7 +10,22 @@
 
 ## Agent for Infra · 从一次服务变慢开始
 
-某推理服务的平均响应时间从 **80 ms 增至 164 ms**。如果只能再查询一项指标，智能体应该查什么？如果查到一半，监控数据更新了，原来的结论还能发布吗？
+**[电脑端 12 周主线](https://buaa-lcy.github.io/TurnLab/desktop/#roadmap)　·　[手机端 12 周主线](https://buaa-lcy.github.io/TurnLab/mobile/#roadmap)　·　[首周诊断实验](https://buaa-lcy.github.io/TurnLab/mobile/#diagnose)**
+
+甲、乙两个服务的首段文字都变慢了。一处减少执行槽，另一处增加固定等待。如果只能再测一次，你会怎么区分？先写下预测，再打开并发对照。首周实验回放 432 条本机 HTTP 请求，另有一组 80 → 164 ms 的教学案例练习分段归因。
+
+每周建议 10 小时，共 120 小时。用本机完成主线，或切换到单卡任务做实测。两端使用同样的课号、测量数据和验收要求，学习记录保存在当前浏览器。手机适合演算与回放，运行 Python 需要电脑。
+
+| 周次 | 实验课 | 验收成果 |
+|---|---|---|
+| 1 | 00、03、08、09 | 比较并发 2 和 1 的三轮首段 P95，区分观测、推断与缺失证据 |
+| 2–3 | 01、02、05、11 | 独立写出跨页寻址，构造一次前缀误用 |
+| 4–5 | 10、17，重访 09 | 从访存量预测耗时，核查计时偏差与缓存收益 |
+| 6–7 | 04、06、07、15 | 回放过期回执，追踪引擎调度和等待 |
+| 8–9 | 13、14、16、18 | 区分单次干预和全程改策略，复算种子 101 的 59 号任务 |
+| 10–12 | 12 与[独立项目](TurnLab_v3/docs/诊断实验.md) | 冻结规则，比较同一补测预算下的错归、弃答和成本，复盘一个失败案例 |
+
+[选修实验](TurnLab_v3/docs/进阶实验.md)包括 INT4 KV 缓存、投机解码、强化学习采样和 AI 优化提案验收，可任选一个深入。
 
 TurnLab 用一套可运行的诊断智能体和一组推理系统实验，研究如何让智能体**根据观测提出判断、调用工具核查证据，并在证据不足时暂缓结论**。再沿工具调用向下追踪，研究等待期间如何保留 KV Cache，以及节省的计算时间能否抵消新增的排队时间。
 
@@ -37,6 +52,9 @@ TurnLab 用一套可运行的诊断智能体和一组推理系统实验，研究
 git clone https://github.com/BUAA-Lcy/TurnLab.git
 cd TurnLab/TurnLab_v3
 python3 start.py --doctor
+python3 tools/catalog.py main
+python3 -m turnlab.diagnose --split dev --verify
+python3 -m turnlab.extensions_lab kv
 python3 -m turnlab.agent --case queue --out runs/queue.json
 python3 -m turnlab.agent --case queue --fault conflict --out runs/conflict.json
 ```

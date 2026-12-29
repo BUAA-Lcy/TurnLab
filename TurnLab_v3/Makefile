@@ -1,5 +1,5 @@
 PYTHON ?= python3
-.PHONY: test demo lite verify guide practice
+.PHONY: test demo lite verify guide practice diagnose extensions
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -29,7 +29,13 @@ practice:
 	$(PYTHON) -m practice.page_check --solution --trials 6000
 	$(PYTHON) -m practice.book_check --solution --trials 2000
 
-verify: test practice
+diagnose:
+	$(PYTHON) -m turnlab.diagnose --verify
+
+extensions:
+	$(PYTHON) -m turnlab.extensions_lab all
+
+verify: test practice diagnose extensions
 	$(PYTHON) -m turnlab.tp --verify
 	$(PYTHON) -m turnlab.tp_run --verify
 	$(PYTHON) -m turnlab.axes --verify
@@ -53,9 +59,11 @@ verify: test practice
 	$(PYTHON) -m turnlab.lease_device --read examples/lease-cpu.json
 	$(PYTHON) -m turnlab.lease_device --read examples/lease-mps.json
 	$(PYTHON) -m turnlab.gemm verify
-	$(PYTHON) -m unittest tools.test_catalog -v
+	$(PYTHON) -m unittest tools.test_catalog tools.test_roadmap -v
 	$(PYTHON) tools/verify.py
 	bash -n infra/vllm.sh
 
 guide:
+	$(PYTHON) tools/roadmap.py
 	$(PYTHON) tools/build_guide.py
+	$(PYTHON) tools/build_phone.py

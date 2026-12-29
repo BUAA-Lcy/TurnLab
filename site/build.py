@@ -42,11 +42,6 @@ def build(work):
     shutil.copytree(ROOT / project.name, project, ignore=shutil.ignore_patterns(
         ".venv*", "venv", "__pycache__", "runs", "models", "*.zip", "TurnLab_v3_实验课.html"
     ))
-    # The #weights lesson already embeds the manual referenced by the Markdown source.
-    design = project / "docs/architecture.md"
-    design.write_text(design.read_text(encoding="utf-8").replace(
-        "](权重与逐词元生成实验.md)", "](#weights)"
-    ), encoding="utf-8")
     for script in ("build_guide.py", "build_phone.py"):
         subprocess.run([sys.executable, f"tools/{script}"], cwd=project, check=True)
 
